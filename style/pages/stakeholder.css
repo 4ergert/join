@@ -1,0 +1,117 @@
+.stakeholder_page {
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #f6f7f8;
+  color: #2a3647;
+}
+
+.stakeholder_header {
+  padding: 24px 3vw 0;
+}
+
+.stakeholder_logo {
+  display: block;
+  width: clamp(32px, 3.5vw, 48px);
+}
+
+.stakeholder_toolbar {
+  width: min(82%, 1120px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #0076a4;
+  font-size: 14px;
+}
+
+.stakeholder_toolbar a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.stakeholder_toolbar img {
+  width: 22px;
+}
+
+.stakeholder_main {
+  flex: 1;
+  width: min(68%, 930px);
+  margin: 0 auto;
+  padding: 30px 0 48px;
+}
+
+.stakeholder_main h1 {
+  margin-bottom: clamp(24px, 3vw, 44px);
+  text-align: center;
+  font-size: clamp(38px, 4.5vw, 61px);
+}
+
+.stakeholder_content {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  color: #435575;
+}
+
+.stakeholder_content h2 {
+  margin-bottom: 24px;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 400;
+}
+
+.stakeholder_content p {
+  margin-bottom: 12px;
+  font-size: clamp(14px, 1.35vw, 18px);
+  line-height: 1.35;
+}
+
+.stakeholder_illustration {
+  width: 100%;
+}
+
+.request_action summary {
+  display: inline-block;
+  margin: 20px 0 8px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #2a3647;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.stakeholder_footer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px 16px;
+  font-size: 14px;
+}
+
+.stakeholder_footer a {
+  color: #59616c;
+}
+
+.stakeholder_page :is(a, summary):focus-visible {
+  outline: 3px solid #0076a4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .stakeholder_toolbar, .stakeholder_main {
+    width: 90%;
+  }
+
+  .stakeholder_content {
+    grid-template-columns: 1fr;
+  }
+
+  .stakeholder_illustration {
+    width: min(65%, 230px);
+    justify-self: center;
+  }
+}

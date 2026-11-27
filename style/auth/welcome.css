@@ -1,4 +1,4 @@
-.welcome-page {
+.welcome_page {
   min-height: 100vh;
   min-height: 100svh;
   flex-direction: column;
@@ -6,25 +6,25 @@
   color: white;
 }
 
-.welcome-header, .welcome-footer {
+.welcome_header, .welcome_footer {
   display: flex;
   align-items: center;
   gap: 24px;
   padding: clamp(20px, 5vh, 56px) clamp(20px, 8vw, 100px);
 }
 
-.welcome-header {
+.welcome_header {
   justify-content: flex-end;
 }
 
-.welcome-main {
+.welcome_main {
   flex: 1;
   display: grid;
   place-items: center;
   padding: 16px;
 }
 
-.welcome-card {
+.welcome_card {
   width: min(100%, 660px);
   padding: clamp(24px, 5vw, 60px);
   border-radius: 24px;
@@ -33,12 +33,12 @@
   font-size: 20px;
 }
 
-.welcome-card h1 {
+.welcome_card h1 {
   font-size: 28px;
   text-align: center;
 }
 
-.welcome-card h1::after {
+.welcome_card h1::after {
   content: "";
   display: block;
   width: 100px;
@@ -47,14 +47,14 @@
   background: #29abe2;
 }
 
-.welcome-roles {
+.welcome_roles {
   display: grid;
   grid-template-columns: auto auto;
   gap: 24px;
   margin-top: 44px;
 }
 
-.welcome-roles h2 {
+.welcome_roles h2 {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -63,7 +63,7 @@
   font-weight: 400;
 }
 
-.welcome-roles svg {
+.welcome_roles svg {
   width: 20px;
   flex: none;
   fill: none;
@@ -71,7 +71,7 @@
   stroke-width: 2;
 }
 
-.welcome-button {
+.welcome_button {
   display: inline-block;
   padding: 12px 16px;
   border: 1px solid;
@@ -82,41 +82,31 @@
   cursor: pointer;
 }
 
-.request-button {
+.request_button {
   background: #2a3647;
   color: white;
-  list-style: none;
 }
 
-.request-button::-webkit-details-marker {
-  display: none;
-}
-
-.request-note {
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.welcome-footer {
+.welcome_footer {
   justify-content: center;
   font-size: 14px;
 }
 
-.welcome-footer a {
+.welcome_footer a {
   color: white;
 }
 
-.welcome-page :is(a, summary):hover {
+.welcome_page a:hover {
   text-decoration: underline;
 }
 
-.welcome-page :is(a, summary):focus-visible {
+.welcome_page a:focus-visible {
   outline: 3px solid #29abe2;
   outline-offset: 3px;
 }
 
 @media (max-width: 620px) {
-  .welcome-roles {
+  .welcome_roles {
     grid-template-columns: 1fr;
     margin-top: 28px;
   }

@@ -127,7 +127,7 @@ Running the app via <code>file://</code> will not work.</p>
 
 <h2>📌 Usage</h2>
 <ul>
-  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro. "Create a request" currently shows an availability notice; stakeholder submission is not connected yet.</li>
+  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro, or "Create a request" for the stakeholder welcome page. The daily counter is a preview; request submission is not connected yet.</li>
   <li>After logging in, you are redirected to the dashboard (<code>summary.html</code>).</li>
   <li>The sidebar allows navigation to the board, contacts, add task and settings.</li>
   <li>Tasks can be created, edited, deleted, and moved via drag-and-drop.</li>
