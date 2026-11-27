@@ -127,13 +127,21 @@ Running the app via <code>file://</code> will not work.</p>
 
 <h2>📌 Usage</h2>
 <ul>
-  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro, or "Create a request" for the stakeholder welcome page. The daily counter is a preview; request submission is not connected yet.</li>
+  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro, or "Create a request" for the stakeholder welcome page and request form. The daily counter is a preview.</li>
   <li>After logging in, you are redirected to the dashboard (<code>summary.html</code>).</li>
   <li>The sidebar allows navigation to the board, contacts, add task and settings.</li>
   <li>Tasks can be created, edited, deleted, and moved via drag-and-drop.</li>
 </ul>
 
 <hr>
+
+<h2>Local n8n request form test</h2>
+<p>The request form trims the email address before validation and sends it in lowercase. It requires one @, nonempty domain labels and a final suffix of at least two letters. Internal spaces are not allowed.</p>
+<ol>
+  <li>Open your local n8n editor at <code>http://localhost:5678</code>. In a new workflow, choose <strong>Import from File</strong> and select <code>n8n/stakeholder_request_test.json</code>. It needs no credentials and does not need to be published.</li>
+  <li>Open the <strong>Stakeholder request</strong> node and click <strong>Listen for test event</strong>. Open Join on localhost or 127.0.0.1, follow both "Create a request" links, and submit fictitious data before the listener expires.</li>
+  <li>In the webhook output, inspect <code>body.name</code>, <code>body.email</code>, <code>body.subject</code> and <code>body.message</code>. The form confirms receipt only. No email, AI processing or Firebase write takes place. Re-arm the listener before each new test.</li>
+</ol>
 
 <h2>🤝 Contributing</h2>
 <p>Pull requests, bug reports, and feature suggestions are welcome.  

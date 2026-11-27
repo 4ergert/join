@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Request | Join</title>
+  <link rel="icon" href="../assets/icon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style/shared/standard.css">
+  <link rel="stylesheet" href="../style/shared/fonts.css">
+  <link rel="stylesheet" href="../style/pages/stakeholder.css">
+  <link rel="stylesheet" href="../style/pages/request.css">
+  <script type="module" src="../js/pages/request.js"></script>
+</head>
+<body class="stakeholder_page">
+  <header class="stakeholder_header">
+    <img class="stakeholder_logo" src="../assets/img/login_join.svg" alt="Join">
+  </header>
+  <main class="request_main">
+    <section class="request_card" aria-labelledby="request_title">
+      <a class="request_back" href="./stakeholder.html" aria-label="Back to stakeholder welcome"><img src="../assets/img/back-arrow.svg" alt=""></a>
+      <h1 id="request_title">Your Request</h1>
+      <form id="request_form" method="post">
+        <input name="name" aria-label="Name" placeholder="Name" autocomplete="name" maxlength="100" required>
+        <input type="email" name="email" aria-label="Email" placeholder="Email" autocomplete="email" maxlength="254" required>
+        <input name="subject" aria-label="Subject" placeholder="Subject" maxlength="200" required>
+        <textarea name="message" aria-label="Your request" placeholder="Your Request..." maxlength="5000" rows="7" required></textarea>
+        <button class="request_action" type="submit" disabled>send request</button>
+        <p id="request_status" role="status"></p>
+        <noscript>Enable JavaScript to send the test request.</noscript>
+      </form>
+    </section>
+  </main>
+  <footer class="stakeholder_footer">
+    <a href="./privacy_policy.html">Privacy Policy</a>
+    <a href="./legal_notice.html">Legal notice</a>
+  </footer>
+</body>
+</html>

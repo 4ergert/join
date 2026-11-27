@@ -73,7 +73,7 @@
   width: 100%;
 }
 
-.request_action summary {
+.request_action {
   display: inline-block;
   margin: 20px 0 8px;
   padding: 10px 16px;

@@ -1,0 +1,38 @@
+{
+  "name": "Join - Stakeholder request test",
+  "active": false,
+  "settings": {},
+  "nodes": [
+    {
+      "id": "f325d762-d980-4807-9474-41b1636f9f5a",
+      "name": "Stakeholder request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "e719f584-881a-40ec-874c-6088f782c74a",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stakeholder-request",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "a0379eae-7085-43e7-8633-d99c46a560cb",
+      "name": "Confirm receipt",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [240, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"received\":true}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Stakeholder request": {
+      "main": [[{"node": "Confirm receipt", "type": "main", "index": 0}]]
+    }
+  }
+}

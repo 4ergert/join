@@ -1,0 +1,85 @@
+.request_main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.request_card {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 32px clamp(20px, 6vw, 64px);
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 1px 10px #0002;
+}
+
+.request_card h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  text-align: center;
+  color: #151515;
+}
+
+.request_card h1::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  margin: 3px auto 14px;
+  background: #29abe2;
+}
+
+.request_back {
+  position: absolute;
+  top: 36px;
+  left: clamp(12px, 3vw, 32px);
+  padding: 4px;
+}
+
+.request_back img {
+  display: block;
+  width: 20px;
+}
+
+.request_card form {
+  display: grid;
+  gap: 10px;
+}
+
+.request_card :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid #999;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.request_card input:is([name="name"], [name="email"]) {
+  padding-right: 38px;
+  background: url("../../assets/img/person.svg") right 12px center / 16px no-repeat;
+}
+
+.request_card input[name="email"] {
+  background-image: url("../../assets/img/mail.svg");
+}
+
+.request_card textarea {
+  resize: vertical;
+}
+
+.request_card button {
+  justify-self: end;
+  margin: 0;
+  border: 0;
+  font-weight: 700;
+}
+
+.request_card button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+#request_status:empty {
+  display: none;
+}
