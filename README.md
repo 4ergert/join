@@ -7,7 +7,7 @@
 <h2>✨ Features</h2>
 <ul>
   <li>Welcome screen with role selection, member login and registration</li>
-  <li>Task management with status columns (To Do, In Progress, Awaiting Feedback, Done)</li>
+  <li>Task management with five status columns. New tasks start in Triage and can be moved to To Do, In Progress, Awaiting Feedback or Done.</li>
   <li>Drag-and-drop functionality for tasks</li>
   <li>Contact management</li>
   <li>Responsive UI for desktop and mobile</li>

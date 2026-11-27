@@ -219,7 +219,7 @@ function resolveColumnPath(status, BOARD_COLUMNS) {
   const match = BOARD_COLUMNS.find(
     (column) => normalizeStatusValue(column.path) === normalizedStatus
   );
-  return match?.path || BOARD_COLUMNS[0]?.path || "to_do";
+  return match?.path || "to_do";
 }
 
 /** Normalizes a task status string for comparisons. */

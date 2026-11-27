@@ -1,43 +1,54 @@
 const webhookUrl = "http://localhost:5678/webhook-test/stakeholder-request";
 const form = document.getElementById("request_form");
-const emailInput = form.elements.namedItem("email");
 const emailPattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 const submitButton = form.querySelector("button[type=submit]");
 const status = document.getElementById("request_status");
 const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 
 submitButton.disabled = !isLocal;
-// Normalize the email before running the form's native constraint checks.
-form.noValidate = true;
 if (!isLocal) status.textContent = "Request submission is currently available for local testing only.";
+
+/** Shows the field's current error inline and associates it with the input. */
+function validateField(field) {
+  const value = field.value.trim();
+  let message = "";
+  if (!value) message = `Please enter your ${field.name}.`;
+  else if (value.length > field.maxLength) message = `Use at most ${field.maxLength} characters.`;
+  else if (field.name === "email" && !emailPattern.test(value)) {
+    message = "Enter an email address such as name@example.com, without internal spaces.";
+  }
+  document.getElementById(`${field.name}_error`).textContent = message;
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  return !message;
+}
+
+form.addEventListener("input", ({ target }) => {
+  if (target.getAttribute("aria-invalid") === "true") validateField(target);
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (submitButton.disabled) return;
 
-  emailInput.value = emailInput.value.trim();
-  emailInput.setCustomValidity(emailInput.value && !emailPattern.test(emailInput.value)
-    ? "Enter an email address such as name@example.com, without internal spaces."
-    : "");
-  if (!form.reportValidity()) return;
-
-  const fields = new FormData(form);
-  for (const [key, value] of fields) {
-    if (!value.trim()) {
-      status.textContent = `Please enter a value for ${key}.`;
-      form.elements.namedItem(key).focus();
-      return;
-    }
-    fields.set(key, value.trim());
+  status.textContent = "";
+  const fields = new URLSearchParams();
+  let firstInvalid;
+  for (const field of form.querySelectorAll("input, textarea")) {
+    if (!validateField(field) && !firstInvalid) firstInvalid = field;
+    const value = field.value.trim();
+    fields.set(field.name, field.name === "email" ? value.toLowerCase() : value);
   }
-  fields.set("email", emailInput.value.toLowerCase());
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return;
+  }
 
   submitButton.disabled = true;
   status.textContent = "Sending test request...";
   try {
     const response = await fetch(webhookUrl, {
       method: "POST",
-      body: new URLSearchParams(fields),
+      body: fields,
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error(`Webhook returned HTTP ${response.status}.`);

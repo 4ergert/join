@@ -105,18 +105,19 @@
       <section class="main_drag_and_drop">
           <div class="drag_content_gap">
           <div class="drag_area_header">
-            <h4>To do</h4>
+            <h4>Triage</h4>
             <a href="./add_task.html" class="plus_add_task_button button_mobile">+</a>
-            <button class="plus_add_task_button button_mobile_none" onclick="openAddNewtaskDialog('to_do')">+</button>
+            <button class="plus_add_task_button button_mobile_none" onclick="openAddNewtaskDialog()">+</button>
           </div>
+          <div class="drag_area" id="triage"></div>
+        </div>
+        <div class="drag_content_gap">
+          <div class="drag_area_header"><h4>To do</h4></div>
             <div class="drag_area" id="to_do"></div>
         </div>
           <div class="drag_content_gap">
           <div class="drag_area_header">
             <h4>In progress</h4>
-            <a href="./add_task.html" class="plus_add_task_button button_mobile">+</a>
-            <button class="plus_add_task_button button_mobile_none"
-              onclick="openAddNewtaskDialog('in_progress')">+</button>
           </div>
             <div class="drag_area" id="in_progress">
           </div>
@@ -124,9 +125,6 @@
           <div class="drag_content_gap">
           <div class="drag_area_header">
             <h4>Await feedback</h4>
-            <a href="./add_task.html" class="plus_add_task_button button_mobile">+</a>
-            <button class="plus_add_task_button  button_mobile_none"
-              onclick="openAddNewtaskDialog('await_feedback')">+</button>
           </div>
             <div class="drag_area" id="await_feedback">
           </div>

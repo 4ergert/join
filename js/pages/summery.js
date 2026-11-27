@@ -269,6 +269,7 @@ function updateBoardMetrics(allTasks, tasksByColumn) {
 /** Creates empty task groups for each board column. */
 function createEmptyTaskGroups() {
   return {
+    triage: [],
     to_do: [],
     in_progress: [],
     await_feedback: [],

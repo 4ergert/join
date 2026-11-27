@@ -30,12 +30,12 @@ export async function initAddTask() {
 /**
  * Reads the current target status for the new task.
  * 
- * Returns the selected status from the dropdown or defaults to "to_do".
+ * Returns the initial task status or defaults to the triage backlog.
  * 
  * @returns {string} The task status value.
  */
 function getCreateTaskStatus() {
-  return document.getElementById("createTask")?.value || "to_do";
+  return document.getElementById("createTask")?.value || "triage";
 }
 
 /**

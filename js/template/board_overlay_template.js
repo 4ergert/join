@@ -75,6 +75,7 @@ function getMoveOptions(currentStatus) {
  */
 function getBoardMoveTargets() {
   return [
+    { path: "triage", label: "Triage" },
     { path: "to_do", label: "To do" },
     { path: "in_progress", label: "In progress" },
     { path: "await_feedback", label: "Await feedback" },

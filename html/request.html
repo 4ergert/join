@@ -19,11 +19,15 @@
     <section class="request_card" aria-labelledby="request_title">
       <a class="request_back" href="./stakeholder.html" aria-label="Back to stakeholder welcome"><img src="../assets/img/back-arrow.svg" alt=""></a>
       <h1 id="request_title">Your Request</h1>
-      <form id="request_form" method="post">
-        <input name="name" aria-label="Name" placeholder="Name" autocomplete="name" maxlength="100" required>
-        <input type="email" name="email" aria-label="Email" placeholder="Email" autocomplete="email" maxlength="254" required>
-        <input name="subject" aria-label="Subject" placeholder="Subject" maxlength="200" required>
-        <textarea name="message" aria-label="Your request" placeholder="Your Request..." maxlength="5000" rows="7" required></textarea>
+      <form id="request_form" method="post" novalidate>
+        <input name="name" aria-label="Name" aria-describedby="name_error" placeholder="Name" autocomplete="name" maxlength="100" required>
+        <span class="request_error" id="name_error"></span>
+        <input type="email" name="email" aria-label="Email" aria-describedby="email_error" placeholder="Email" autocomplete="email" maxlength="254" required>
+        <span class="request_error" id="email_error"></span>
+        <input name="subject" aria-label="Subject" aria-describedby="subject_error" placeholder="Subject" maxlength="200" required>
+        <span class="request_error" id="subject_error"></span>
+        <textarea name="message" aria-label="Your request" aria-describedby="message_error" placeholder="Your Request..." maxlength="5000" rows="7" required></textarea>
+        <span class="request_error" id="message_error"></span>
         <button class="request_action" type="submit" disabled>send request</button>
         <p id="request_status" role="status"></p>
         <noscript>Enable JavaScript to send the test request.</noscript>

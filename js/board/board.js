@@ -35,6 +35,7 @@ let addTaskDialogResourcesPromise = null;
 
 // 📊 Board config
 let BOARD_COLUMNS = [
+  { path: "triage", label: "triage", containerId: "triage" },
   { path: "to_do", label: "to do", containerId: "to_do" },
   { path: "in_progress", label: "in progress", containerId: "in_progress" },
   { path: "await_feedback", label: "await feedback", containerId: "await_feedback" },
@@ -112,13 +113,12 @@ function resolveAdjacentColumnPath(taskId, direction) {
  * Loads required modules lazily, renders the form,
  * and displays the dialog with animation.
  * 
- * @param {string} path - Target column (default: "to_do").
  */
-async function openAddNewtaskDialog(path = "to_do") {
+async function openAddNewtaskDialog() {
   stopWindowEvent();
   contentDialogOfAddTask.innerHTML = getDialogAddTaskTemplate();
   const [{ initAddTask }, { createAddTaskFormTemplate }] = await loadAddTaskDialogResources();
-  renderAddTaskDialog(path, createAddTaskFormTemplate);
+  renderAddTaskDialog("triage", createAddTaskFormTemplate);
   await initAddTask();
   const contentDialogAddTask = document.getElementById("addTask_dialog");
   contentDialogAddTask.showModal();

@@ -80,6 +80,15 @@
   cursor: default;
 }
 
-#request_status:empty {
+.request_error {
+  color: #a52626;
+  font-size: 14px;
+}
+
+.request_card [aria-invalid="true"] {
+  border-color: #a52626;
+}
+
+.request_error:empty, #request_status:empty {
   display: none;
 }
