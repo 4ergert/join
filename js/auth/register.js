@@ -392,5 +392,5 @@ window.addEventListener("DOMContentLoaded", () => {
 document
   .getElementById("go-login")
   ?.addEventListener("click", () => {
-    location.href = "index.html";
+    location.href = "login.html";
   });

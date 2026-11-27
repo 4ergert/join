@@ -6,7 +6,7 @@
 
 <h2>✨ Features</h2>
 <ul>
-  <li>User login and registration (default entry point: <code>index.html</code>)</li>
+  <li>Welcome screen with role selection, member login and registration</li>
   <li>Task management with status columns (To Do, In Progress, Awaiting Feedback, Done)</li>
   <li>Drag-and-drop functionality for tasks</li>
   <li>Contact management</li>
@@ -27,7 +27,8 @@
 ├── js/                   # JavaScript modules
 ├── assets/templates/     # HTML templates for MPA
 │
-├── index.html            # Login page (entry point)
+├── index.html            # Welcome and role selection (entry point)
+├── login.html            # Member and guest login
 ├── register.html         # Registration page
 ├── summary.html          # Dashboard
 ├── board.html            # Task board
@@ -126,7 +127,7 @@ Running the app via <code>file://</code> will not work.</p>
 
 <h2>📌 Usage</h2>
 <ul>
-  <li>The application starts at <code>index.html</code> (login page).</li>
+  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro. "Create a request" currently shows an availability notice; stakeholder submission is not connected yet.</li>
   <li>After logging in, you are redirected to the dashboard (<code>summary.html</code>).</li>
   <li>The sidebar allows navigation to the board, contacts, add task and settings.</li>
   <li>Tasks can be created, edited, deleted, and moved via drag-and-drop.</li>
