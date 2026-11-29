@@ -7,6 +7,7 @@
 <h2>✨ Features</h2>
 <ul>
   <li>Welcome screen with role selection, member login and registration</li>
+  <li><a href="./html/stakeholder_limit_reached.html">Stakeholder daily-limit preview</a>: a standalone page for manual review requests. It is not connected to the live quota.</li>
   <li>Task management with five status columns. New tasks start in Triage and can be moved to To Do, In Progress, Awaiting Feedback or Done.</li>
   <li>Drag-and-drop functionality for tasks</li>
   <li>Contact management</li>

@@ -1,4 +1,4 @@
-const webhookUrl = "http://localhost:5678/webhook-test/stakeholder-request";
+const webhookUrl = "http://localhost:5678/webhook-test/join";
 const form = document.getElementById("request_form");
 const emailPattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 const submitButton = form.querySelector("button[type=submit]");
@@ -8,7 +8,12 @@ const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 submitButton.disabled = !isLocal;
 if (!isLocal) status.textContent = "Request submission is currently available for local testing only.";
 
-/** Shows the field's current error inline and associates it with the input. */
+/**
+ * Validates the trimmed value and updates the inline error and aria-invalid state.
+ *
+ * @param {HTMLInputElement|HTMLTextAreaElement} field - Request field to validate.
+ * @returns {boolean} Whether the value meets the required, length and applicable email rules.
+ */
 function validateField(field) {
   const value = field.value.trim();
   let message = "";
@@ -22,11 +27,18 @@ function validateField(field) {
   return !message;
 }
 
-form.addEventListener("input", ({ target }) => {
+form.addEventListener("input", /** Revalidates a previously invalid field as the user edits it. */ ({ target }) => {
   if (target.getAttribute("aria-invalid") === "true") validateField(target);
 });
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", /**
+ * Sends trimmed fields and a lowercase email address to the local n8n test webhook.
+ * Focuses the first invalid field and resets the form only after n8n confirms receipt.
+ *
+ * @param {SubmitEvent} event - Form submission to handle without navigating away.
+ * @returns {Promise<void>}
+ */
+async (event) => {
   event.preventDefault();
   if (submitButton.disabled) return;
 

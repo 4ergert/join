@@ -73,6 +73,20 @@
   width: 100%;
 }
 
+.stakeholder_limit_reached .stakeholder_toolbar p {
+  color: #b93815;
+}
+
+.stakeholder_limit_reached .stakeholder_content h2 {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: #fae4e4;
+  color: #2a3647;
+  font-size: clamp(16px, 1.35vw, 18px);
+  font-weight: 600;
+  text-align: center;
+}
+
 .request_action {
   display: inline-block;
   margin: 20px 0 8px;
