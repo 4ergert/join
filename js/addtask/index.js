@@ -448,6 +448,9 @@ function prefillTask(context, task = {}) {
   setBasicFields(context, task);
   context.taskForm.dataset.editId = task.id || "";
   context.taskForm.dataset.status = task.status || "";
+  context.state.aiGenerated = Boolean(task.aiGenerated);
+  context.state.creatorName = task.creatorName || "";
+  context.state.creatorEmail = task.creatorEmail || "";
   setCategory(context, task.type || "");
   resetPriorityButtons(context);
   if (task.priority) setPriority(context, task.priority);

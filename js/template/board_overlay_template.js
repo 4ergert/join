@@ -28,6 +28,7 @@ export function generateTaskOverlay(task) {
 function buildTaskOverlayContent(task) {
   return [
     generateOverlayHeader(task),
+    generateTaskOrigin(task),
     generateOverlayTitle(task),
     generateOverlayDescription(task),
     generateOverlayDueDate(task),
@@ -131,6 +132,34 @@ function generateOverlayHeader(task) {
       <button class="close_button" onclick="closeOverlay()">✕</button>
     </div>
   `;
+}
+
+function generateTaskOrigin(task) {
+  const creatorName = escapeHtml(task.creatorName || "");
+  const creatorEmail = escapeHtml(task.creatorEmail || "");
+  if (!task.aiGenerated && !creatorName && !creatorEmail) return "";
+
+  return `
+    <div class="task_origin_metadata">
+      ${task.aiGenerated ? '<span class="ai_generated_badge">AI-generated ticket</span>' : ""}
+      ${creatorName || creatorEmail ? `
+        <div class="task_creator">
+          <span class="task_creator_label">Created by</span>
+          <span class="task_creator_name">${creatorName || creatorEmail}</span>
+          ${creatorName && creatorEmail ? `<span class="task_creator_email">${creatorEmail}</span>` : ""}
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 function generateOverlayTitle(task) {

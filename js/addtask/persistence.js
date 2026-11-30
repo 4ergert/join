@@ -98,6 +98,17 @@ export function buildTaskPayload(context) {
     priority: context.state.selectedPriority,
     assignees: getAssignedContacts(context),
     subtasks: createSubtaskPayload(context.state.subtasks),
+    ...getTaskOriginMetadata(context.state),
+  };
+}
+
+/** Preserves origin metadata when an AI-generated task is edited. */
+function getTaskOriginMetadata(state) {
+  if (!state.aiGenerated && !state.creatorName && !state.creatorEmail) return {};
+  return {
+    aiGenerated: Boolean(state.aiGenerated),
+    creatorName: state.creatorName || "",
+    creatorEmail: state.creatorEmail || "",
   };
 }
 

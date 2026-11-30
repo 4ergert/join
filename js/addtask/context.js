@@ -13,6 +13,9 @@ export function createState() {
     selectedCategory: "",
     subtasks: [],
     selectedPriority: "",
+    aiGenerated: false,
+    creatorName: "",
+    creatorEmail: "",
     editingSubtaskIndex: null,
   };
 }
