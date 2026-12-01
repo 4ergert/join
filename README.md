@@ -144,6 +144,15 @@ Running the app via <code>file://</code> will not work.</p>
   <li>In the webhook output, inspect <code>body.name</code>, <code>body.email</code>, <code>body.subject</code> and <code>body.message</code>. The form confirms receipt only. No email, AI processing or Firebase write takes place. Re-arm the listener before each new test.</li>
 </ol>
 
+<h2>n8n Issue Collector</h2>
+<p>The workflow <code>n8n/issue_collector_main.json</code> turns incoming emails into tasks in the board's triage column.</p>
+<ol>
+  <li>New emails in the <code>INBOX</code> folder are received through IMAP.</li>
+  <li>An AI model (Google Gemini) classifies each email and, if it contains a task, prepares a board entry.</li>
+  <li>The entry is written to Firebase and shows up in the triage column of the board.</li>
+  <li>Processed emails are moved to the folder <code>erledigt</code>. Emails without a task, or any email that causes an error, are moved to <code>zu bearbeiten</code>.</li>
+</ol>
+
 <h2>🤝 Contributing</h2>
 <p>Pull requests, bug reports, and feature suggestions are welcome.  
 Please open an issue before submitting major changes.</p>

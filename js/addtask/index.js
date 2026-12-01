@@ -451,6 +451,7 @@ function prefillTask(context, task = {}) {
   context.state.aiGenerated = Boolean(task.aiGenerated);
   context.state.creatorName = task.creatorName || "";
   context.state.creatorEmail = task.creatorEmail || "";
+  context.state.creatorType = task.creatorType || "";
   setCategory(context, task.type || "");
   resetPriorityButtons(context);
   if (task.priority) setPriority(context, task.priority);

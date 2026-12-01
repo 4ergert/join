@@ -98,18 +98,24 @@ export function buildTaskPayload(context) {
     priority: context.state.selectedPriority,
     assignees: getAssignedContacts(context),
     subtasks: createSubtaskPayload(context.state.subtasks),
-    ...getTaskOriginMetadata(context.state),
+    ...getTaskOriginMetadata(context),
   };
 }
 
-/** Preserves origin metadata when an AI-generated task is edited. */
-function getTaskOriginMetadata(state) {
-  if (!state.aiGenerated && !state.creatorName && !state.creatorEmail) return {};
-  return {
-    aiGenerated: Boolean(state.aiGenerated),
-    creatorName: state.creatorName || "",
-    creatorEmail: state.creatorEmail || "",
-  };
+/** Preserves origin metadata on edit and marks new tasks as created by the logged-in member. */
+function getTaskOriginMetadata(context) {
+  const state = context.state;
+  if (state.aiGenerated || state.creatorName || state.creatorEmail) {
+    return {
+      aiGenerated: Boolean(state.aiGenerated),
+      creatorName: state.creatorName || "",
+      creatorEmail: state.creatorEmail || "",
+      creatorType: state.creatorType || "",
+    };
+  }
+  const userName = localStorage.getItem("userName");
+  if (context.taskForm.dataset.editId || !userName) return {};
+  return { creatorName: userName, creatorType: "member" };
 }
 
 /**

@@ -16,6 +16,7 @@ export function createState() {
     aiGenerated: false,
     creatorName: "",
     creatorEmail: "",
+    creatorType: "",
     editingSubtaskIndex: null,
   };
 }

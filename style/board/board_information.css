@@ -40,37 +40,50 @@
     align-items: center;
 }
 
-.task_origin_metadata {
+.overlay_header_tags {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
 }
 
 .ai_generated_badge {
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: #e8f4ff;
-    color: #1769aa;
-    font-size: 13px;
-    font-weight: 600;
+    display: block;
+    height: 22px;
+    width: auto;
 }
 
 .task_creator {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 4px 8px;
     color: #2a3647;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .task_creator_label {
-    font-weight: 600;
+    color: #42526e;
 }
 
-.task_creator_email {
-    color: #6b7280;
+.task_creator_badge {
+    display: block;
+    height: 22px;
+    width: auto;
+}
+
+.task_creator_mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    color: #29abe2;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.task_creator_mail:hover {
+    text-decoration: underline;
 }
 
 .task_overlay h2 {

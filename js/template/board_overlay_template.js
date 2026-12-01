@@ -28,9 +28,9 @@ export function generateTaskOverlay(task) {
 function buildTaskOverlayContent(task) {
   return [
     generateOverlayHeader(task),
-    generateTaskOrigin(task),
     generateOverlayTitle(task),
     generateOverlayDescription(task),
+    generateTaskCreator(task),
     generateOverlayDueDate(task),
     generateOverlayPriority(task),
     generateOverlayAssignees(task),
@@ -128,28 +128,60 @@ function generateOverlayActions(task) {
 function generateOverlayHeader(task) {
   return `
     <div class="overlay_header">
-      <span class="task_category">${task.type || "User Story"}</span>
+      <div class="overlay_header_tags">
+        <span class="task_category">${task.type || "User Story"}</span>
+        ${task.aiGenerated ? generateAiBadge() : ""}
+      </div>
       <button class="close_button" onclick="closeOverlay()">✕</button>
     </div>
   `;
 }
 
-function generateTaskOrigin(task) {
+function generateAiBadge() {
+  return `
+    <img class="ai_generated_badge" src="../assets/icon/ai-icon.svg" alt="AI-generated ticket">
+  `;
+}
+
+function generateTaskCreator(task) {
   const creatorName = escapeHtml(task.creatorName || "");
   const creatorEmail = escapeHtml(task.creatorEmail || "");
-  if (!task.aiGenerated && !creatorName && !creatorEmail) return "";
+  if (!creatorName && !creatorEmail) return "";
+
+  const isMember = task.creatorType === "member";
+  const badge = isMember ? "member-icon.svg" : "extern-icon.svg";
 
   return `
-    <div class="task_origin_metadata">
-      ${task.aiGenerated ? '<span class="ai_generated_badge">AI-generated ticket</span>' : ""}
-      ${creatorName || creatorEmail ? `
-        <div class="task_creator">
-          <span class="task_creator_label">Created by</span>
-          <span class="task_creator_name">${creatorName || creatorEmail}</span>
-          ${creatorName && creatorEmail ? `<span class="task_creator_email">${creatorEmail}</span>` : ""}
-        </div>
-      ` : ""}
+    <div class="task_creator">
+      <span class="task_creator_label">Creator:</span>
+      <img class="task_creator_badge" src="../assets/icon/${badge}" alt="${isMember ? "Member" : "Extern"}">
+      <span class="task_creator_name">${creatorName || creatorEmail}</span>
+      ${isMember ? generateCreatorProfileLink() : creatorEmail ? generateCreatorMailLink(creatorEmail) : ""}
     </div>
+  `;
+}
+
+function generateCreatorProfileLink() {
+  return `
+    <a class="task_creator_mail" href="./contacts.html">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+      </svg>
+      Profil
+    </a>
+  `;
+}
+
+function generateCreatorMailLink(creatorEmail) {
+  return `
+    <a class="task_creator_mail" href="mailto:${creatorEmail}">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+      E-mail
+    </a>
   `;
 }
 
