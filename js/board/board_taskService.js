@@ -4,6 +4,8 @@ import { generateSingleAvatar, generateExtraAvatar, getNoAssigneesCardTemplate }
 
 let tasks = [];
 const TASKS_ROOT_PATH = "tasks";
+const STATUS_WEBHOOK_URL = "http://localhost:5678/webhook/join-status";
+const IS_LOCAL_HOST = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const BOARD_CACHE_OPTIONS = {
   preferCache: true,
   refreshInBackground: true,
@@ -106,6 +108,7 @@ export async function moveTask(taskId, targetCategory, BOARD_COLUMNS, targetInde
   if (!moveContext) return null;
   try {
     await persistMovedTask(moveContext);
+    notifyCreatorAboutMove(moveContext);
     syncColumnTasksAfterMove(moveContext, BOARD_COLUMNS, targetIndex);
     persistTaskOrder(moveContext.previousPath, moveContext.nextPath, BOARD_COLUMNS).catch(logTaskServiceError);
     return { previousPath: moveContext.previousPath, newPath: moveContext.nextPath };
@@ -305,6 +308,24 @@ function getMoveContext(taskId, targetCategory, boardColumns) {
   const targetColumn = findBoardColumn(boardColumns, targetCategory);
   if (!task || !targetColumn) return null;
   return createMoveContext(task, targetColumn.path);
+}
+
+/**
+ * Tells the n8n status workflow that a task with an external creator changed columns.
+ * Fire-and-forget and local only; failures never block the move.
+ *
+ * @param {Object} moveContext - Move result with the task and its previous and next column.
+ */
+function notifyCreatorAboutMove({ task, previousPath, nextPath }) {
+  if (!IS_LOCAL_HOST || !task.creatorEmail || previousPath === nextPath) return;
+  const body = new URLSearchParams({
+    creatorEmail: task.creatorEmail,
+    creatorName: task.creatorName || "",
+    title: task.title || "",
+    previousStatus: previousPath,
+    newStatus: nextPath,
+  });
+  fetch(STATUS_WEBHOOK_URL, { method: "POST", body, mode: "no-cors" }).catch(logTaskServiceError);
 }
 
 /** Creates the move context object for a task transfer. */

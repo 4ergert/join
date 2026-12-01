@@ -65,8 +65,12 @@
 
 .stakeholder_content p {
   margin-bottom: 12px;
-  font-size: clamp(14px, 1.35vw, 18px);
+  font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.35;
+}
+
+.email {
+  color: #2468dc;
 }
 
 .stakeholder_illustration {

@@ -31,18 +31,13 @@ form.addEventListener("input", /** Revalidates a previously invalid field as the
   if (target.getAttribute("aria-invalid") === "true") validateField(target);
 });
 
-form.addEventListener("submit", /**
- * Sends trimmed fields and a lowercase email address to the local n8n test webhook.
- * Focuses the first invalid field and resets the form only after n8n confirms receipt.
+/**
+ * Validates all form fields and collects their trimmed values.
+ * The email address is converted to lowercase.
  *
- * @param {SubmitEvent} event - Form submission to handle without navigating away.
- * @returns {Promise<void>}
+ * @returns {{fields: URLSearchParams, firstInvalid: (HTMLElement|undefined)}} Request body and the first invalid field, if any.
  */
-async (event) => {
-  event.preventDefault();
-  if (submitButton.disabled) return;
-
-  status.textContent = "";
+function collectFields() {
   const fields = new URLSearchParams();
   let firstInvalid;
   for (const field of form.querySelectorAll("input, textarea")) {
@@ -50,6 +45,39 @@ async (event) => {
     const value = field.value.trim();
     fields.set(field.name, field.name === "email" ? value.toLowerCase() : value);
   }
+  return { fields, firstInvalid };
+}
+
+/**
+ * Posts the fields to the n8n test webhook and checks the receipt.
+ *
+ * @param {URLSearchParams} fields - Validated request body.
+ * @returns {Promise<void>} Resolves when n8n confirms receipt, rejects otherwise.
+ */
+async function sendRequest(fields) {
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    body: fields,
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error(`Webhook returned HTTP ${response.status}.`);
+  const receipt = await response.json();
+  if (receipt.received !== true) throw new Error("Unexpected webhook response.");
+}
+
+/**
+ * Handles the form submission without navigating away.
+ * Focuses the first invalid field and resets the form only after n8n confirms receipt.
+ *
+ * @param {SubmitEvent} event - Form submission to handle.
+ * @returns {Promise<void>}
+ */
+async function handleSubmit(event) {
+  event.preventDefault();
+  if (submitButton.disabled) return;
+
+  status.textContent = "";
+  const { fields, firstInvalid } = collectFields();
   if (firstInvalid) {
     firstInvalid.focus();
     return;
@@ -58,14 +86,7 @@ async (event) => {
   submitButton.disabled = true;
   status.textContent = "Sending test request...";
   try {
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      body: fields,
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!response.ok) throw new Error(`Webhook returned HTTP ${response.status}.`);
-    const receipt = await response.json();
-    if (receipt.received !== true) throw new Error("Unexpected webhook response.");
+    await sendRequest(fields);
     status.textContent = "Test request received by n8n. No ticket was created.";
     form.reset();
   } catch (error) {
@@ -74,4 +95,6 @@ async (event) => {
   } finally {
     submitButton.disabled = false;
   }
-});
+}
+
+form.addEventListener("submit", handleSubmit);

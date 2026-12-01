@@ -505,7 +505,7 @@
                                                                                      {
                                                                                          "id":  "c61adcdd-9744-47fe-8f14-3aebe5d888c0",
                                                                                          "name":  "description",
-                                                                                         "value":  "={{ $json.output.ticket.description }}",
+                                                                                         "value":  "={{ $json.output.ticket.description }}\n\nDieses Ticket wurde KI-generiert.",
                                                                                          "type":  "string"
                                                                                      },
                                                                                      {
@@ -659,6 +659,60 @@
                                                            "name":  "IMAP account 2"
                                                        }
                                           }
+                      },
+                      {
+                                          "parameters":  {
+                                                             "fromEmail":  "mailbox@example.com",
+                                                             "toEmail":  "={{ (() => {\n  const mail = $('Email Trigger (IMAP)').first().json;\n  const recipient = mail.metadata?.['reply-to'] || mail.replyTo || mail.from;\n  return typeof recipient === 'string' ? recipient : '';\n})() }}",
+                                                             "subject":  "Join: Your request was added to the board",
+                                                             "emailFormat":  "text",
+                                                             "text":  "Thank you for your request. A ticket has been created on our board and our team will take care of it.",
+                                                             "options":  {
+
+                                                                         }
+                                                         },
+                                          "type":  "n8n-nodes-base.emailSend",
+                                          "typeVersion":  2.1,
+                                          "position":  [
+                                                           2928,
+                                                           -144
+                                                       ],
+                                          "id":  "5c1b7f0e-3a0e-4f5b-9a67-0d1e2f3a4b01",
+                                          "name":  "Send confirmation email",
+                                          "onError":  "continueRegularOutput",
+                                          "credentials":  {
+                                                              "smtp":  {
+                                                                           "id":  "QQ0iFnPu4CI16o0Y",
+                                                                           "name":  "SMTP account"
+                                                                       }
+                                                          }
+                      },
+                      {
+                                          "parameters":  {
+                                                             "fromEmail":  "mailbox@example.com",
+                                                             "toEmail":  "={{ (() => {\n  const mail = $('Email Trigger (IMAP)').first().json;\n  const recipient = mail.metadata?.['reply-to'] || mail.replyTo || mail.from;\n  return typeof recipient === 'string' ? recipient : '';\n})() }}",
+                                                             "subject":  "Join: We received your request",
+                                                             "emailFormat":  "text",
+                                                             "text":  "We received your email, but it could not be processed automatically. Our team has it and will get back to you shortly.",
+                                                             "options":  {
+
+                                                                         }
+                                                         },
+                                          "type":  "n8n-nodes-base.emailSend",
+                                          "typeVersion":  2.1,
+                                          "position":  [
+                                                           2928,
+                                                           256
+                                                       ],
+                                          "id":  "9d2e6a41-7b3c-4c8e-8f15-6a7b8c9d0e02",
+                                          "name":  "Send error notice email",
+                                          "onError":  "continueRegularOutput",
+                                          "credentials":  {
+                                                              "smtp":  {
+                                                                           "id":  "QQ0iFnPu4CI16o0Y",
+                                                                           "name":  "SMTP account"
+                                                                       }
+                                                          }
                       }
                   ],
         "connections":  {
@@ -822,6 +876,11 @@
                                                                           "node":  "verschiebe email nach zu bearbeiten",
                                                                           "type":  "main",
                                                                           "index":  0
+                                                                      },
+                                                                      {
+                                                                          "node":  "Send error notice email",
+                                                                          "type":  "main",
+                                                                          "index":  0
                                                                       }
                                                                   ]
                                                               ]
@@ -838,6 +897,11 @@
                                                                 [
                                                                     {
                                                                         "node":  "verschiebe email nach zu bearbeiten",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    },
+                                                                    {
+                                                                        "node":  "Send error notice email",
                                                                         "type":  "main",
                                                                         "index":  0
                                                                     }
@@ -862,11 +926,21 @@
                                                                       "node":  "verschiebe email nach erledigt",
                                                                       "type":  "main",
                                                                       "index":  0
+                                                                  },
+                                                                  {
+                                                                      "node":  "Send confirmation email",
+                                                                      "type":  "main",
+                                                                      "index":  0
                                                                   }
                                                               ],
                                                               [
                                                                   {
                                                                       "node":  "verschiebe email nach zu bearbeiten",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  },
+                                                                  {
+                                                                      "node":  "Send error notice email",
                                                                       "type":  "main",
                                                                       "index":  0
                                                                   }

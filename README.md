@@ -144,6 +144,13 @@ Running the app via <code>file://</code> will not work.</p>
   <li>In the webhook output, inspect <code>body.name</code>, <code>body.email</code>, <code>body.subject</code> and <code>body.message</code>. The form confirms receipt only. No email, AI processing or Firebase write takes place. Re-arm the listener before each new test.</li>
 </ol>
 
+<h2>Demo</h2>
+<ol>
+  <li>Open Join, choose "Member log in" and sign in as guest to explore the board.</li>
+  <li>Send an email with your request to <code>julian-aergert@gmx.de</code>. Include a subject, a short description and, if you like, a deadline.</li>
+  <li>After a short time, a new ticket marked as AI-generated appears in the triage column, with the sender shown as external creator. The daily limit is 10 tickets.</li>
+</ol>
+
 <h2>n8n Issue Collector</h2>
 <p>The workflow <code>n8n/issue_collector_main.json</code> turns incoming emails into tasks in the board's triage column.</p>
 <ol>
