@@ -103,6 +103,11 @@ async function renderSummaryMetrics() {
     );
 
     updateMetricCount("urgent_count", urgentTasks.length, "Urgent");
+    updateMetricCount(
+      "email_count",
+      allTasks.filter((task) => task.aiGenerated === true).length,
+      "Email <br> requests"
+    );
     updateDeadline(urgentTasks);
 
   } catch (error) {

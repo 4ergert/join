@@ -75,6 +75,7 @@
 .to_do,
 .done,
 .urgent,
+.email_requests,
 .tasks_in_board,
 .tasks_in_progress,
 .awaiting_feedback {
@@ -111,6 +112,7 @@
 .to_do:hover,
 .done:hover,
 .urgent:hover,
+.email_requests:hover,
 .tasks_in_board:hover,
 .tasks_in_progress:hover,
 .awaiting_feedback:hover {
@@ -123,6 +125,7 @@
   #done_count,
   #urgent_count,
   #deadline,
+  #email_count,
   #board_count,
   #progress_count,
   #feedback_count),
@@ -130,6 +133,7 @@
   #done_count,
   #urgent_count,
   #deadline,
+  #email_count,
   #board_count,
   #progress_count,
   #feedback_count) span {
@@ -161,13 +165,19 @@
   height: 40px;
 }
 
+.urgent_row {
+  display: flex;
+  gap: 24px;
+}
+
 .urgent {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 168px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 60px;
+  padding: 0 28px;
   background: #fff;
   border-radius: 30px;
 }
@@ -197,7 +207,7 @@
 }
 
 #deadline {
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
   display: flex;
   flex-direction: column;
@@ -211,6 +221,7 @@
   color: #000000;
 }
 
+.email_requests,
 .tasks_in_board,
 .tasks_in_progress,
 .awaiting_feedback {
@@ -224,6 +235,7 @@
   text-align: center;
 }
 
+#email_count,
 #board_count,
 #progress_count,
 #feedback_count {
@@ -232,6 +244,11 @@
   color: #000000;
 }
 
+#email_count {
+  color: #4a63e7;
+}
+
+#email_count span,
 #board_count span,
 #progress_count span,
 #feedback_count span {

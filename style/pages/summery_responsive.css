@@ -67,10 +67,15 @@
     font-size: 16px;
   }
 
-  .urgent {
+  .urgent_row {
     width: 505px;
+    gap: 16px;
+  }
+
+  .urgent {
     height: 142px;
     gap: 0;
+    padding: 0 16px;
   }
 
   #urgent_count {
@@ -95,17 +100,20 @@
 
   .tasks_in_board,
   .tasks_in_progress,
-  .awaiting_feedback {
+  .awaiting_feedback,
+  .email_requests {
     height: 142px;
     width: 158px;
   }
 
+  #email_count,
   #board_count,
   #progress_count,
   #feedback_count {
     font-size: 47px;
   }
 
+  #email_count span,
   #progress_count span,
   #feedback_count span,
   #board_count span {
@@ -186,6 +194,17 @@
     gap: 24px;
   }
 
+  .urgent_row {
+    flex-direction: column;
+    width: 396px;
+    gap: 24px;
+  }
+
+  .email_requests {
+    width: 100%;
+    height: 110px;
+  }
+
   .to_do,
   .done {
     width: 186px;
@@ -193,7 +212,7 @@
   }
 
   .urgent {
-    width: 396px;
+    width: 100%;
     height: 110px;
     padding: 16px;
   }
@@ -210,6 +229,7 @@
     width: 116px;
   }
 
+  #email_count,
   #board_count,
   #progress_count,
   #feedback_count,
@@ -219,6 +239,7 @@
     font-size: 47px;
   }
 
+  #email_count span,
   #board_count span,
   #progress_count span,
   #feedback_count span,
@@ -285,8 +306,13 @@
     height: 110px;
   }
 
-  .urgent {
+  .urgent_row {
     width: 300px;
+    gap: 16px;
+  }
+
+  .urgent {
+    width: 100%;
     height: 110px;
     padding: 16px;
   }
