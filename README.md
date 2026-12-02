@@ -136,8 +136,10 @@ Running the app via <code>file://</code> will not work.</p>
 
 <hr>
 
-<h2>Local n8n request form test</h2>
+<h2>n8n request form</h2>
 <p>The request form trims the email address before validation and sends it in lowercase. It requires one @, nonempty domain labels and a final suffix of at least two letters. Internal spaces are not allowed.</p>
+<p>The form sends requests to the configured n8n Cloud production webhook, including when Join runs locally. The cloud webhook workflow must be published and allow the website's origin. A successful response confirms receipt, not ticket creation; email processing and ticket creation depend on the separate local n8n workflow running.</p>
+<p>For an isolated local test, temporarily change the webhook URL in <code>js/pages/request.js</code> to <code>http://localhost:5678/webhook-test/stakeholder-request</code> and restore the cloud URL afterwards:</p>
 <ol>
   <li>Open your local n8n editor at <code>http://localhost:5678</code>. In a new workflow, choose <strong>Import from File</strong> and select <code>n8n/stakeholder_request_test.json</code>. It needs no credentials and does not need to be published.</li>
   <li>Open the <strong>Stakeholder request</strong> node and click <strong>Listen for test event</strong>. Open Join on localhost or 127.0.0.1, follow both "Create a request" links, and submit fictitious data before the listener expires.</li>

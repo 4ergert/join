@@ -1,12 +1,9 @@
-const webhookUrl = "http://localhost:5678/webhook-test/join";
+const webhookUrl = "https://join-hergert.app.n8n.cloud/webhook/join";
 const form = document.getElementById("request_form");
 const emailPattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 const submitButton = form.querySelector("button[type=submit]");
 const status = document.getElementById("request_status");
-const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-
-submitButton.disabled = !isLocal;
-if (!isLocal) status.textContent = "Request submission is currently available for local testing only.";
+submitButton.disabled = false;
 
 /**
  * Validates the trimmed value and updates the inline error and aria-invalid state.
@@ -49,7 +46,7 @@ function collectFields() {
 }
 
 /**
- * Posts the fields to the n8n test webhook and checks the receipt.
+ * Posts the fields to the request webhook and checks the receipt.
  *
  * @param {URLSearchParams} fields - Validated request body.
  * @returns {Promise<void>} Resolves when n8n confirms receipt, rejects otherwise.
@@ -84,14 +81,14 @@ async function handleSubmit(event) {
   }
 
   submitButton.disabled = true;
-  status.textContent = "Sending test request...";
+  status.textContent = "Sending request...";
   try {
     await sendRequest(fields);
-    status.textContent = "Test request received by n8n. No ticket was created.";
+    status.textContent = "Your request was submitted.";
     form.reset();
   } catch (error) {
-    console.error("Stakeholder test request was not confirmed:", error);
-    status.textContent = "No confirmation from n8n. Check the local workflow and select 'Listen for test event' before retrying.";
+    console.error("Stakeholder request was not confirmed:", error);
+    status.textContent = "The request could not be confirmed. Please try again later.";
   } finally {
     submitButton.disabled = false;
   }
