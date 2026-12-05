@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,30 +10,46 @@
   <link rel="stylesheet" href="./style/shared/fonts.css">
   <link rel="stylesheet" href="./style/auth/welcome.css">
 </head>
+
 <body class="welcome_page">
-  <header class="welcome_header">
-    <img class="welcome_logo" src="./assets/img/join_logo.svg" alt="Join">
-    <span>Not a Join user?</span>
-    <a class="welcome_button sign_button" href="./register.html">Sign up</a>
-  </header>
+  <nav class="welcome_nav">
+    <div class="welcome_splash" aria-hidden="true">
+      <div class="welcome_splash_logo">
+        <img class="welcome_splash_logo_dark" src="./assets/img/login_join.svg" alt="">
+        <img class="welcome_splash_logo_light" src="./assets/img/join_logo.svg" alt="">
+      </div>
+    </div>
+    <section class="welcome_header">
+      <img class="welcome_logo" src="./assets/img/join_logo.svg" alt="Join">
+      <span>Not a Join user?</span>
+      <a class="welcome_button sign_button" href="./register.html">Sign up</a>
+    </section>
+  </nav>
 
   <main class="welcome_main">
     <section class="welcome_card" aria-labelledby="welcome-title">
       <header>
         <h1 id="welcome-title">Welcome</h1>
-        <p>Pick the option that suits your role: create a request as a stakeholder or log in if you&rsquo;re part of the team.</p>
+        <p>Pick the option that suits your role: create a request as a stakeholder or log in if you&rsquo;re part of the
+          team.</p>
       </header>
       <div class="welcome_roles">
         <div>
           <h2>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="3" y="7" width="18" height="14" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
             Are you a stakeholder?
           </h2>
           <a class="welcome_button request_button" href="./html/stakeholder.html">Create a request</a>
         </div>
         <div>
           <h2>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 20v-2c0-3 3-5 7-5s7 2 7 5v2zM16 4a3 3 0 0 1 0 6m2 3c3 1 4 3 4 5v2h-3"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="9" cy="7" r="3" />
+              <path d="M2 20v-2c0-3 3-5 7-5s7 2 7 5v2zM16 4a3 3 0 0 1 0 6m2 3c3 1 4 3 4 5v2h-3" />
+            </svg>
             Are you a team member?
           </h2>
           <a class="welcome_button member_button" href="./login.html">Member log in</a>
@@ -46,4 +63,5 @@
     <a href="./html/legal_notice.html">Legal notice</a>
   </footer>
 </body>
+
 </html>

@@ -13,31 +13,6 @@
   align-items: center;
 }
 
-/* ---------------- SPLASH SCREEN ---------------- */
-/* ---------------- SPLASH LOGO (FIXED + SMOOTH CENTER START) ---------------- */
-.splash_logo {
-  position: fixed;
-
-  left: 0;
-  top: 0;
-
-  width: 100px;
-  height: auto;
-
-  opacity: 1;
-
-  z-index: 9999;
-
-  pointer-events: none;
-
-  will-change: transform;
-}
-
-/* Mobile Splash Logo */
-.splash_logo_mobile {
-  display: none;
-}
-
 /* Header Logo */
 .logo {
   width: 100px;
@@ -300,18 +275,6 @@
 /* ---------------- MOBILE ---------------- */
 
 @media (max-width: 1115px) {
-
-  .splash_screen {
-    background: #2A3647;
-  }
-
-  .splash_logo {
-    width: 140px;
-  }
-
-  .splash_logo {
-    content: url("/assets/img/login_join_white.svg");
-  }
 
   .desktop-only {
     display: none;

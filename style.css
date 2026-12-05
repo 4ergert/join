@@ -212,47 +212,6 @@
   padding: 80px 104px;
 }
 
-/* splash screen */
-.splash_screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: white;
-  animation: fadeOut 1s ease 1s forwards;
-}
-
-.splash_logo {
-  width: 150px;
-  animation: zoomIn 1s ease;
-  will-change: transform;
-}
-
-.splash_logo_mobile {
-  display: none;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes fadeOut {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 /* footer */
 .responsive_menu {
   display: none;

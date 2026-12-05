@@ -4,73 +4,6 @@ import { getData } from "../shared/firebase.js";
 let loginSubmitted = false;
 
 /**
- * Animates the splash logo toward the header logo position.
- * 
- * Measures the final logo position in the page header and plays
- * a staged intro animation before hiding the splash element.
- */
-function animateSplashLogo() {
-
-  const splashLogo = document.querySelector(".splash_logo");
-  const headerLogo = document.getElementById("header_logo");
-
-  if (!splashLogo || !headerLogo) return;
-
-  const headerRect = headerLogo.getBoundingClientRect();
-
-  const logoWidth = headerRect.width;
-  const logoHeight = headerRect.height;
-
-  const startX = window.innerWidth / 2 - logoWidth / 2;
-  const startY = window.innerHeight / 2 - logoHeight / 2;
-  const targetX = headerRect.left + headerRect.width / 2 - logoWidth / 2;
-  const targetY = headerRect.top + headerRect.height / 2 - logoHeight / 2;
-
-  splashLogo.style.width = `${logoWidth}px`;
-  splashLogo.style.height = `${logoHeight}px`;
-  splashLogo.style.transformOrigin = "center center";
-
-  const animation = splashLogo.animate(
-    [
-      {
-        transform: `translate(${startX}px, ${startY}px) scale(3)`,
-        opacity: 1,
-      },
-      {
-        transform: `translate(${startX}px, ${startY}px) scale(1)`,
-        opacity: 1,
-        offset: 0.65,
-      },
-      {
-        transform: `translate(${targetX}px, ${targetY}px) scale(1)`,
-        opacity: 0.1,
-      }
-    ],
-    {
-      duration: 1000,
-      easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-      fill: "forwards",
-    }
-  );
-
-  animation.onfinish = () => {
-
-    setTimeout(() => {
-
-      splashLogo.style.transition = "opacity 0.25s ease";
-      splashLogo.style.opacity = "0";
-
-      headerLogo.style.opacity = "1";
-
-      setTimeout(() => {
-        splashLogo.style.display = "none";
-      }, 250);
-
-    }, 80);
-  };
-}
-
-/**
  * Clears all visible login validation errors.
  * 
  * Resets both email and password error placeholders
@@ -269,16 +202,9 @@ function checkPassword(e) {
 /**
  * Registers the login page event handlers after the DOM is ready.
  * 
- * Wires up login, guest login, signup navigation, field validation,
- * and the splash intro animation for the authentication page.
+ * Wires up login, guest login, signup navigation and field validation.
  */
 document.addEventListener("DOMContentLoaded", () => {
-
-  if (document.readyState === "complete") {
-    animateSplashLogo();
-  } else {
-    window.addEventListener("load", animateSplashLogo, { once: true });
-  }
 
   document.getElementById("login-btn")
     .addEventListener("click", () => {

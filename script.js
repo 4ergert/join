@@ -88,29 +88,6 @@ let contentShowButton =
 
 let boardIsFiltered = false;
 
-/* ---------------- SPLASH SCREEN (FIXED + SMOOTH) ---------------- */
-
-/**
- * Handles the splash screen animation after the page has loaded.
- * 
- * Adds a fade-out animation and removes the splash screen element
- * from the DOM after a short delay.
- */
-window.addEventListener("load", () => {
-    const splash =
-        document.getElementById("splash_screen");
-
-    if (!splash) return;
-
-    setTimeout(() => {
-        splash.classList.add("fade-out");
-    }, 1200);
-
-    setTimeout(() => {
-        splash.remove();
-    }, 1800);
-});
-
 /* ---------------- LOGOUT ---------------- */
 
 /**

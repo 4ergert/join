@@ -1,9 +1,15 @@
 .welcome_page {
+  --welcome-nav-max-width: 1440px;
+  --welcome-logo-top: clamp(24px, 5vh, 40px);
+  --welcome-logo-left: clamp(28px, 9vw, 100px);
   min-height: 100vh;
   min-height: 100svh;
   flex-direction: column;
   background: #2a3647;
   color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .welcome_header,
@@ -14,12 +20,122 @@
   padding: clamp(20px, 5vh, 56px) clamp(20px, 8vw, 100px);
 }
 
+.welcome_header,
+.welcome_main,
+.welcome_footer {
+  animation: welcome-logo-reveal 0s 1s both;
+}
+
 .welcome_header {
+  position: relative;
   justify-content: flex-end;
+  min-height: calc(var(--welcome-logo-top) + 96px);
+}
+
+.welcome_nav {
+  width: min(100%, var(--welcome-nav-max-width));
 }
 
 .welcome_logo {
-  display: none;
+  position: absolute;
+  top: var(--welcome-logo-top);
+  left: var(--welcome-logo-left);
+  width: 64px;
+  height: 80px;
+  object-fit: contain;
+  animation: welcome-logo-reveal 0s 1.8s both;
+}
+
+.welcome_splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  animation: welcome-splash-hide 0s 1.8s forwards;
+}
+
+.welcome_splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f6f7f8;
+  animation: welcome-splash-fade 0.8s ease 1s forwards;
+}
+
+.welcome_splash_logo {
+  position: absolute;
+  top: var(--welcome-logo-top);
+  left: calc(max(0px, (100% - var(--welcome-nav-max-width)) / 2) + var(--welcome-logo-left));
+  width: 64px;
+  height: 80px;
+  animation: welcome-logo-flight 0.8s ease-in-out 1s both;
+}
+
+.welcome_splash_logo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.welcome_splash_logo_dark {
+  animation: welcome-splash-fade 0.8s ease 1s forwards;
+}
+
+.welcome_splash_logo_light {
+  opacity: 0;
+  animation: welcome-logo-light 0.8s ease 1s forwards;
+}
+
+@keyframes welcome-logo-flight {
+  from {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(2);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes welcome-splash-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-logo-light {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes welcome-splash-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes welcome-logo-reveal {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome_splash {
+    display: none;
+  }
+
+  .welcome_header,
+  .welcome_main,
+  .welcome_footer,
+  .welcome_logo {
+    animation: none;
+  }
 }
 
 .welcome_main {
@@ -149,19 +265,9 @@
   }
 
   .welcome_header {
-    position: relative;
     justify-content: center;
     padding: clamp(128px, 20vh, 180px) 16px 12px;
     font-size: 14px;
-  }
-
-  .welcome_logo {
-    display: block;
-    position: absolute;
-    top: clamp(24px, 5vh, 40px);
-    left: clamp(28px, 9vw, 100px);
-    width: 52px;
-    height: auto;
   }
 
   .welcome_header .welcome_button {
