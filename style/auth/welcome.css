@@ -267,7 +267,7 @@
   .welcome_header {
     justify-content: center;
     padding: clamp(128px, 20vh, 180px) 16px 12px;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .welcome_header .welcome_button {
