@@ -323,3 +323,107 @@
     width: 90px;
   }
 }
+
+@media(max-width:679px) {
+  .summery_and_good_morning {
+    padding: 0 20px 96px;
+  }
+
+  .main_header_summary {
+    padding: 0 20px 40px;
+    box-sizing: border-box;
+  }
+
+  .key_matix {
+    gap: 16px;
+  }
+
+  .todo_done,
+  .urgent_row,
+  .tasks {
+    width: 100%;
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .to_do,
+  .done,
+  .tasks_in_board,
+  .tasks_in_progress,
+  .awaiting_feedback {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .to_do,
+  .done {
+    height: 88px;
+    gap: 12px;
+  }
+
+  .urgent {
+    flex: 1;
+    width: auto;
+    height: 88px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .urgent_icon {
+    gap: 6px;
+  }
+
+  .email_requests {
+    flex: 0 0 30%;
+    width: auto;
+    height: 88px;
+  }
+
+  .tasks_in_board,
+  .tasks_in_progress,
+  .awaiting_feedback {
+    height: 96px;
+  }
+
+  #email_count,
+  #board_count,
+  #progress_count,
+  #feedback_count,
+  #urgent_count,
+  #to_do_count,
+  #done_count {
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  #email_count span,
+  #board_count span,
+  #progress_count span,
+  #feedback_count span,
+  #urgent_count span,
+  #to_do_count span,
+  #done_count span {
+    font-size: 14px;
+  }
+
+  #deadline {
+    font-size: 14px;
+    gap: 4px;
+  }
+
+  #deadline span {
+    font-size: 12px;
+  }
+
+  .summary_icon_swap,
+  .summary_icon_swap img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .urgent_icon img {
+    width: 34px;
+    height: 34px;
+  }
+}

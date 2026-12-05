@@ -151,5 +151,6 @@
 @media(max-width:800px) {
   .add_task_page_container {
     width: 100%;
+    padding: 0;
   }
 }
