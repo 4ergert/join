@@ -34,6 +34,14 @@
 
 .stakeholder_toolbar img {
   width: 22px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.4);
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    padding: 2px;
+  }
 }
 
 .stakeholder_main {
@@ -77,6 +85,10 @@
   width: 100%;
 }
 
+.stakeholder_illustration_mobile {
+  display: none;
+}
+
 .stakeholder_limit_reached .stakeholder_toolbar p {
   color: #b93815;
 }
@@ -100,6 +112,15 @@
   color: white;
   cursor: pointer;
   font-size: 14px;
+}
+
+.request_button {
+    transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #1c81ad;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.291);
+  }
 }
 
 .stakeholder_footer {
@@ -131,5 +152,78 @@
   .stakeholder_illustration {
     width: min(65%, 230px);
     justify-self: center;
+  }
+}
+
+@media (width < 680px) {
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_header {
+    position: relative;
+    padding: 32px 24px 0;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_logo {
+    width: 52px;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_toolbar {
+    position: absolute;
+    top: calc(100% + 50px);
+    left: 24px;
+    right: 24px;
+    width: auto;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_toolbar a {
+    margin-left: auto;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_toolbar p {
+    position: absolute;
+    top: 44px;
+    left: 0;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_main {
+    width: calc(100% - 48px);
+    padding: 50px 0 24px;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_main h1 {
+    margin-bottom: 48px;
+    font-size: 36px;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_content h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_content p {
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: justify;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_content > .stakeholder_illustration {
+    display: none;
+  }
+
+  .stakeholder_illustration_mobile {
+    display: block;
+    width: min(75%, 230px);
+    margin: 0 auto 24px;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .request_action {
+    display: block;
+    width: fit-content;
+    margin: 36px auto 0;
+  }
+
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_footer {
+    padding: 20px 16px;
   }
 }
