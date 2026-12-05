@@ -39,6 +39,15 @@
 .request_back img {
   display: block;
   width: 20px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    cursor: pointer;
+    transform: scale(1.2);
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    padding: 2px;
+  }
 }
 
 .request_card form {
@@ -89,6 +98,19 @@
   border-color: #a52626;
 }
 
-.request_error:empty, #request_status:empty {
+.request_error:empty,
+#request_status:empty {
   display: none;
+}
+
+.request_button {
+  background: #2a3647;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #1c81ad;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.291);
+  }
 }

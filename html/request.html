@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,24 +12,30 @@
   <link rel="stylesheet" href="../style/pages/request.css">
   <script type="module" src="../js/pages/request.js"></script>
 </head>
+
 <body class="stakeholder_page">
   <header class="stakeholder_header">
     <img class="stakeholder_logo" src="../assets/img/login_join.svg" alt="Join">
   </header>
   <main class="request_main">
     <section class="request_card" aria-labelledby="request_title">
-      <a class="request_back" href="./stakeholder.html" aria-label="Back to stakeholder welcome"><img src="../assets/img/back-arrow.svg" alt=""></a>
+      <a class="request_back" href="../index.html" aria-label="Back to stakeholder welcome"><img
+          src="../assets/img/back-arrow.svg" alt=""></a>
       <h1 id="request_title">Your Request</h1>
       <form id="request_form" method="post" novalidate>
-        <input name="name" aria-label="Name" aria-describedby="name_error" placeholder="Name" autocomplete="name" maxlength="100" required>
+        <input name="name" aria-label="Name" aria-describedby="name_error" placeholder="Name" autocomplete="name"
+          maxlength="100" required>
         <span class="request_error" id="name_error"></span>
-        <input type="email" name="email" aria-label="Email" aria-describedby="email_error" placeholder="Email" autocomplete="email" maxlength="254" required>
+        <input type="email" name="email" aria-label="Email" aria-describedby="email_error" placeholder="Email"
+          autocomplete="email" maxlength="254" required>
         <span class="request_error" id="email_error"></span>
-        <input name="subject" aria-label="Subject" aria-describedby="subject_error" placeholder="Subject" maxlength="200" required>
+        <input name="subject" aria-label="Subject" aria-describedby="subject_error" placeholder="Subject"
+          maxlength="200" required>
         <span class="request_error" id="subject_error"></span>
-        <textarea name="message" aria-label="Your request" aria-describedby="message_error" placeholder="Your Request..." maxlength="5000" rows="7" required></textarea>
+        <textarea name="message" aria-label="Your request" aria-describedby="message_error"
+          placeholder="Your Request..." maxlength="5000" rows="7" required></textarea>
         <span class="request_error" id="message_error"></span>
-        <button class="request_action" type="submit" disabled>send request</button>
+        <button class="request_action request_button" type="submit" disabled>send request</button>
         <p id="request_status" role="status"></p>
         <noscript>Enable JavaScript to send the test request.</noscript>
       </form>
@@ -39,4 +46,5 @@
     <a href="./legal_notice.html">Legal notice</a>
   </footer>
 </body>
+
 </html>

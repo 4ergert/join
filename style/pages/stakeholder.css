@@ -1,5 +1,6 @@
 .stakeholder_page {
   flex-direction: column;
+  align-items: center;
   min-height: 100vh;
   min-height: 100svh;
   background: #f6f7f8;
@@ -8,11 +9,12 @@
 
 .stakeholder_header {
   padding: 24px 3vw 0;
+  width: min(100%, 1440px);
 }
 
 .stakeholder_logo {
   display: block;
-  width: clamp(32px, 3.5vw, 48px);
+  width: 64px;
 }
 
 .stakeholder_toolbar {
@@ -115,7 +117,7 @@
 }
 
 .request_button {
-    transition: all 0.3s ease;
+  transition: all 0.3s ease;
 
   &:hover {
     background-color: #1c81ad;
@@ -124,15 +126,21 @@
 }
 
 .stakeholder_footer {
+  padding: clamp(20px, 5vh, 56px) clamp(20px, 8vw, 100px);
   display: flex;
   justify-content: center;
-  gap: 24px;
-  padding: 28px 16px;
   font-size: 14px;
-}
 
-.stakeholder_footer a {
-  color: #59616c;
+  & a {
+    width: 110px;
+    color: #59616c;
+    text-align: center;
+
+    &:hover {
+      font-weight: bold;
+      color: #0b6d97;
+    }
+  }
 }
 
 .stakeholder_page :is(a, summary):focus-visible {
@@ -141,7 +149,9 @@
 }
 
 @media (max-width: 680px) {
-  .stakeholder_toolbar, .stakeholder_main {
+
+  .stakeholder_toolbar,
+  .stakeholder_main {
     width: 90%;
   }
 
@@ -207,7 +217,7 @@
     text-align: justify;
   }
 
-  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_content > .stakeholder_illustration {
+  .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_content>.stakeholder_illustration {
     display: none;
   }
 

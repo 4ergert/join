@@ -279,6 +279,7 @@
   }
 
   .welcome_card {
+    width: min(100%, 365px);
     display: flex;
     flex-direction: column;
     align-items: center;
