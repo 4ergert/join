@@ -8,6 +8,20 @@ async function initLegalNotice() {
     userInitials();
 }
 
+function updateLegalNavigation() {
+    document.body.classList.toggle("legal_public", !localStorage.getItem("user"));
+    userInitials();
+}
+
+if (document.body.classList.contains("legal_page")) {
+    updateLegalNavigation();
+    window.addEventListener("storage", (event) => {
+        if (event.key === "user" || event.key === "userName" || event.key === null) {
+            updateLegalNavigation();
+        }
+    });
+}
+
 /**
  * Updates the user badge with the current user's initials.
  * 
@@ -16,11 +30,8 @@ async function initLegalNotice() {
  */
 function userInitials() {
     const userName = localStorage.getItem("userName");
-    if (userName !== 'Guest') {
-        let initials = getInitials(userName);
-        const refUser = document.getElementById("user");
-        refUser.innerHTML = initials;
-    }
+    const refUser = document.getElementById("user");
+    refUser.textContent = userName && userName !== "Guest" ? getInitials(userName) : "G";
 }
 
 /**
@@ -33,6 +44,8 @@ function userInitials() {
  * @returns {string} Two-letter initials.
  */
 function getInitials(fullName) {
-    const names = fullName.trim().split(' ');
-    return names[0][0].toUpperCase() + names[1][0].toUpperCase();
+    const names = fullName.trim().split(/\s+/).filter(Boolean);
+    if (!names.length) return "G";
+    if (names.length === 1) return names[0].slice(0, 2).toUpperCase();
+    return (names[0][0] + names[1][0]).toUpperCase();
 }

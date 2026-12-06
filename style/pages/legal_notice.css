@@ -13,6 +13,29 @@
   overflow-y: auto;
 }
 
+.legal_public .sidebar,
+.legal_public .responsive_menu,
+.legal_public #user,
+.legal_public .logout_menu,
+.legal_public .back_button_contactInformation_mobile {
+  display: none;
+}
+
+.legal_public_back {
+  display: none;
+}
+
+.legal_public .legal_public_back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 120px;
+  right: 24px;
+  width: 32px;
+  height: 32px;
+}
+
 .legalnotice_content_gap,
 .help_content_gap {
   display: flex;
