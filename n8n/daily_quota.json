@@ -1,0 +1,66 @@
+{
+  "name": "Join - Daily Quota",
+  "active": false,
+  "settings": {},
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "CUVf2J330wnqPwo4",
+          "mode": "list",
+          "cachedResultName": "daily_ticket_quota",
+          "cachedResultUrl": "/projects/oUvJSGV43dn65P7y/datatables/CUVf2J330wnqPwo4"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "quotaDate",
+              "keyValue": "={{ $now.setZone('Europe/Berlin').toISODate() }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [320, 16],
+      "id": "ab4adfa8-8254-41c1-9e0e-817da35ea90d",
+      "name": "Get row(s)",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "path": "join-daily-quota",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [96, 16],
+      "id": "580ae244-6daf-4d89-ae2a-b799ef846cce",
+      "name": "Webhook",
+      "webhookId": "5a7b7ede-3298-4dec-82d2-5447190254a6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nif (rows.length !== 1) throw new Error('Expected at most one quota row for today');\nconst row = rows[0].json;\nconst empty = Object.keys(row).length === 0;\nif (!empty && (!Number.isInteger(row.used) || row.used < 0)) {\n  throw new Error('Invalid quota count');\n}\nreturn [{ json: { used: empty ? 0 : row.used, limit: 10 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [544, 16],
+      "id": "9087e338-9e91-49ba-99db-d947515c294b",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "connections": {
+    "Get row(s)": {
+      "main": [[{"node": "Code in JavaScript", "type": "main", "index": 0}]]
+    },
+    "Webhook": {
+      "main": [[{"node": "Get row(s)", "type": "main", "index": 0}]]
+    }
+  }
+}

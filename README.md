@@ -7,7 +7,7 @@
 <h2>✨ Features</h2>
 <ul>
   <li>Welcome screen with role selection, member login and registration</li>
-  <li><a href="./html/stakeholder_limit_reached.html">Stakeholder daily-limit preview</a>: a standalone page for manual review requests. It is not connected to the live quota.</li>
+  <li>Stakeholder request pages display the live daily quota and show the manual-review page when the limit is reached.</li>
   <li>Task management with five status columns. New tasks start in Triage and can be moved to To Do, In Progress, Awaiting Feedback or Done.</li>
   <li>Drag-and-drop functionality for tasks</li>
   <li>Contact management</li>
@@ -128,7 +128,7 @@ Running the app via <code>file://</code> will not work.</p>
 
 <h2>📌 Usage</h2>
 <ul>
-  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro, or "Create a request" for the stakeholder welcome page and request form. The daily counter is a preview.</li>
+  <li>The application starts at <code>index.html</code>. Select "Member log in" for the login page and logo intro, or "Create a request" for the stakeholder welcome page and request form.</li>
   <li>After logging in, you are redirected to the dashboard (<code>summary.html</code>).</li>
   <li>The sidebar allows navigation to the board, contacts, add task and settings.</li>
   <li>Tasks can be created, edited, deleted, and moved via drag-and-drop.</li>
@@ -138,7 +138,11 @@ Running the app via <code>file://</code> will not work.</p>
 
 <h2>n8n request form</h2>
 <p>The request form trims the email address before validation and sends it in lowercase. It requires one @, nonempty domain labels and a final suffix of at least two letters. Internal spaces are not allowed.</p>
-<p>The form sends requests to the configured n8n Cloud production webhook, including when Join runs locally. The cloud webhook workflow must be published and allow the website's origin. A successful response confirms receipt, not ticket creation; email processing and ticket creation depend on the separate local n8n workflow running.</p>
+<p>The form sends requests to the configured n8n Cloud production webhook, including when Join runs locally. The <code>join-webhook</code> workflow receives the request, forwards it by email and confirms receipt; email processing and ticket creation depend on the separate <code>Join - Issue Collector &amp; Status Notifications</code> workflow. The webhook workflow must be published and allow the website's origin. A successful response confirms receipt, not ticket creation.</p>
+<p>The published <code>Join - Daily Quota</code> workflow exposes a read-only <code>GET /webhook/join-daily-quota</code> endpoint returning <code>{ "used": 0, "limit": 10 }</code>. It reads today's row from the issue collector's <code>daily_ticket_quota</code> table using the Europe/Berlin date, returning zero when there is no row. The count is incremented when an incoming email is processed, before AI classification, so it can include requests that do not produce a ticket. Form submissions appear only after their forwarded emails are processed.</p>
+<p><code>n8n/daily_quota.json</code> is a local copy of that workflow. On another n8n instance, select the issue collector's quota table after importing it; do not publish a second workflow with the same webhook path on the existing instance.</p>
+<p>Both stakeholder pages fetch the count on opening, every five minutes while visible, and when returning to the tab. At the limit the visitor is redirected to the manual-review page; when the quota resets, that page redirects back. Requests can still be submitted when the limit is reached or the counter is unavailable. Each lookup runs an n8n workflow execution and counts against the instance's execution allowance. The public endpoint returns only the count and limit and must allow the website's origin via CORS.</p>
+<p>Run the focused counter tests with <code>node --test tests/stakeholder.test.cjs</code>.</p>
 <p>For an isolated local test, temporarily change the webhook URL in <code>js/pages/request.js</code> to <code>http://localhost:5678/webhook-test/stakeholder-request</code> and restore the cloud URL afterwards:</p>
 <ol>
   <li>Open your local n8n editor at <code>http://localhost:5678</code>. In a new workflow, choose <strong>Import from File</strong> and select <code>n8n/stakeholder_request_test.json</code>. It needs no credentials and does not need to be published.</li>
@@ -154,13 +158,14 @@ Running the app via <code>file://</code> will not work.</p>
 </ol>
 
 <h2>n8n Issue Collector</h2>
-<p>The workflow <code>n8n/issue_collector_main.json</code> turns incoming emails into tasks in the board's triage column.</p>
+<p>The cloud workflow <code>Join - Issue Collector &amp; Status Notifications</code> contains the email-to-task flow and a separate status-notification flow. <code>n8n/issue_collector_main.json</code> is a local export of the issue collector; changes to this file do not automatically update the cloud workflow.</p>
 <ol>
   <li>New emails in the <code>INBOX</code> folder are received through IMAP.</li>
-  <li>An AI model (Google Gemini) classifies each email and, if it contains a task, prepares a board entry.</li>
+  <li>An AI model (Google Gemini) identifies one main task and generates up to five actionable subtasks from each request; the subtasks appear in the task card's detail overlay.</li>
   <li>The entry is written to Firebase and shows up in the triage column of the board.</li>
   <li>Processed emails are moved to the folder <code>erledigt</code>. Emails without a task, or any email that causes an error, are moved to <code>zu bearbeiten</code>.</li>
 </ol>
+<p>The board currently sends status notifications only from a local host to a local n8n webhook; it does not call the cloud status webhook.</p>
 
 <h2>🤝 Contributing</h2>
 <p>Pull requests, bug reports, and feature suggestions are welcome.  

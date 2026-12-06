@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="../style/shared/standard.css">
   <link rel="stylesheet" href="../style/shared/fonts.css">
   <link rel="stylesheet" href="../style/pages/stakeholder.css">
+  <script type="module" src="../js/pages/stakeholder.js"></script>
 </head>
 <body class="stakeholder_page">
   <header class="stakeholder_header">
     <img class="stakeholder_logo" src="../assets/img/login_join.svg" alt="Join">
     <div class="stakeholder_toolbar">
       <a href="../index.html" aria-label="Back to role selection"><img src="../assets/img/back-arrow.svg" alt=""></a>
-      <p><strong>0</strong> of <strong>10</strong> requests used today</p>
+      <p id="quota_status" role="status">Checking today's request limit...</p>
     </div>
   </header>
   <main class="stakeholder_main">
