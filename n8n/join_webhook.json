@@ -1,0 +1,113 @@
+{
+  "name": "join-webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "join",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://join.julian-hergert.de"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -128,
+        16
+      ],
+      "id": "7147cf8f-2132-46f9-9661-32e3214e936d",
+      "name": "Webhook",
+      "webhookId": "860fdc32-92b5-4030-a357-c62d07781ba4"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"received\": true}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        304,
+        16
+      ],
+      "id": "9f9fc1ad-d5cb-4c18-b256-63b4c7768ae8",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://join-hergert.app.n8n.cloud/webhook/join-form-intake",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        96,
+        16
+      ],
+      "id": "85a04d7b-5f78-47ef-bc04-afc124e5f352",
+      "name": "Forward form to collector"
+    },
+    {
+      "id": "09e9f1df-5bc8-4b02-89a7-78d34fea89d1",
+      "name": "Verify receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        64
+      ],
+      "parameters": {
+        "jsCode": "if ($json.received !== true) throw new Error('Collector did not confirm receipt');\nreturn [{json: $json}];"
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Forward form to collector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Forward form to collector": {
+      "main": [
+        [
+          {
+            "node": "Verify receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify receipt": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
