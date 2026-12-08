@@ -105,6 +105,30 @@
   text-align: center;
 }
 
+.stakeholder_limit_reached #limit_notice {
+  grid-area: notice;
+}
+
+.stakeholder_limit_reached #limit_description {
+  grid-area: description;
+}
+
+.stakeholder_limit_reached .stakeholder_illustration {
+  grid-area: illustration;
+}
+
+.stakeholder_limit_reached .request_action {
+  grid-area: action;
+  justify-self: start;
+}
+
+.stakeholder_limit_reached .stakeholder_content {
+  grid-template-areas:
+    "notice illustration"
+    "description illustration"
+    "action illustration";
+}
+
 .request_action {
   display: inline-block;
   margin: 20px 0 8px;
@@ -157,6 +181,14 @@
 
   .stakeholder_content {
     grid-template-columns: 1fr;
+  }
+
+  .stakeholder_limit_reached .stakeholder_content {
+    grid-template-areas:
+      "notice"
+      "illustration"
+      "description"
+      "action";
   }
 
   .stakeholder_illustration {
