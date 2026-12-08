@@ -121,8 +121,8 @@ function saveNewContact(editOrAddNewContact, contactsIndex) {
  * @param {number} contactsIndex - Index of contact.
  */
 async function addNewContact(editOrAddNewContact, contactsIndex) {
-    activeContact = null;
     let newContactId = await putNewData("/contacts/", contactsIndex);
+    activeContact = null;
     renderContacts();
     closeContactDialog(contactsIndex);
     let newContactsIndex = contactsList.findIndex(contact => contact.id == newContactId);
@@ -158,8 +158,8 @@ async function deleteContact(openDialog, openContactResponsive, contactsIndex) {
  * @param {number} contactsIndex
  */
 async function editContact(editOrAddNewContact, contactsIndex) {
-    activeContact = null;
     let currentContactId = await putEditData("/contacts/", contactsIndex);
+    activeContact = null;
     renderContacts();
 
     let newContactsIndex = contactsList.findIndex(contact => contact.id == currentContactId);

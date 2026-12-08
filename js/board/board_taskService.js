@@ -4,8 +4,10 @@ import { generateSingleAvatar, generateExtraAvatar, getNoAssigneesCardTemplate }
 
 let tasks = [];
 const TASKS_ROOT_PATH = "tasks";
-const STATUS_WEBHOOK_URL = "http://localhost:5678/webhook/join-status";
 const IS_LOCAL_HOST = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const STATUS_WEBHOOK_URL = IS_LOCAL_HOST
+  ? "http://localhost:5678/webhook/join-status"
+  : "https://join-hergert.app.n8n.cloud/webhook/join-status";
 const BOARD_CACHE_OPTIONS = {
   preferCache: true,
   refreshInBackground: true,
@@ -113,6 +115,8 @@ export async function moveTask(taskId, targetCategory, BOARD_COLUMNS, targetInde
     persistTaskOrder(moveContext.previousPath, moveContext.nextPath, BOARD_COLUMNS).catch(logTaskServiceError);
     return { previousPath: moveContext.previousPath, newPath: moveContext.nextPath };
   } catch (error) {
+    moveContext.task.status = moveContext.previousPath;
+    moveContext.task.sourcePath = moveContext.previousSourcePath;
     logTaskServiceError(error);
     return null;
   }
@@ -142,9 +146,12 @@ export async function deleteTask(taskId) {
 export async function toggleSubtask(taskId, index) {
   const task = tasks.find((t) => t.id === taskId);
   if (!task) return;
-  task.subtasks[index].done = !task.subtasks[index].done;
+  const subtasks = task.subtasks.map((subtask, subtaskIndex) =>
+    subtaskIndex === index ? { ...subtask, done: !subtask.done } : subtask
+  );
+  await putUserData(getStoragePath(task), getTaskForStorage({ ...task, subtasks }, task.status));
+  task.subtasks = subtasks;
   syncDerivedTaskFields(task);
-  await putUserData(getStoragePath(task), getTaskForStorage(task, task.status));
 }
 
 /**
@@ -312,12 +319,12 @@ function getMoveContext(taskId, targetCategory, boardColumns) {
 
 /**
  * Tells the n8n status workflow that a task with an external creator changed columns.
- * Fire-and-forget and local only; failures never block the move.
+ * Fire-and-forget; failures never block the move.
  *
  * @param {Object} moveContext - Move result with the task and its previous and next column.
  */
 function notifyCreatorAboutMove({ task, previousPath, nextPath }) {
-  if (!IS_LOCAL_HOST || !task.creatorEmail || previousPath === nextPath) return;
+  if (!task.creatorEmail || previousPath === nextPath) return;
   const body = new URLSearchParams({
     creatorEmail: task.creatorEmail,
     creatorName: task.creatorName || "",
@@ -325,7 +332,13 @@ function notifyCreatorAboutMove({ task, previousPath, nextPath }) {
     previousStatus: previousPath,
     newStatus: nextPath,
   });
-  fetch(STATUS_WEBHOOK_URL, { method: "POST", body, mode: "no-cors" }).catch(logTaskServiceError);
+  fetch(STATUS_WEBHOOK_URL, { method: "POST", body, mode: IS_LOCAL_HOST ? "no-cors" : "cors" })
+    .then((response) => {
+      if (!IS_LOCAL_HOST && !response.ok) {
+        throw new Error(`Status notification request failed with status ${response.status}`);
+      }
+    })
+    .catch(logTaskServiceError);
 }
 
 /** Creates the move context object for a task transfer. */

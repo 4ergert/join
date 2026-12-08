@@ -1,4 +1,5 @@
 import { getContactInitials } from "../addtask/addTaskForm.js";
+import { escapeHtml, inlineStringArgument } from "../shared/html.js";
 
 /**
  * Returns the complete board card markup for a task.
@@ -11,7 +12,7 @@ import { getContactInitials } from "../addtask/addTaskForm.js";
  */
 export function generateTaskHTML(task) {
   return `
-    <div class="task" onclick="handleTaskCardClick(event, '${task.id}')" onmousedown="startDragging(event, '${task.id}')" ontouchstart="startDragging(event, '${task.id}')">
+    <div class="task" onclick="handleTaskCardClick(event, ${inlineStringArgument(task.id)})" onmousedown="startDragging(event, ${inlineStringArgument(task.id)})" ontouchstart="startDragging(event, ${inlineStringArgument(task.id)})">
       ${buildTaskCardContent(task)}
     </div>
   `;
@@ -91,7 +92,7 @@ function generateCardMoveButton(task, direction, label, icon) {
       type="button"
       class="task_move_button"
       aria-label="${label}"
-      onclick="moveTaskFromCard(event, '${task.id}', ${direction})"
+      onclick="moveTaskFromCard(event, ${inlineStringArgument(task.id)}, ${direction})"
       onmousedown="event.stopPropagation()"
       ontouchstart="event.stopPropagation()">
       ${icon}
@@ -147,7 +148,7 @@ function generateTaskBottom(task) {
 function generateCategory(task) {
   return `
     <span class="task_category ${task.categoryClass}">
-      ${task.type || "User Story"}
+      ${escapeHtml(task.type || "User Story")}
     </span>
   `;
 }
@@ -155,7 +156,7 @@ function generateCategory(task) {
 function generateTitle(task) {
   return `
     <span class="task_title">
-      ${task.title}
+      ${escapeHtml(task.title)}
     </span>
   `;
 }
@@ -163,7 +164,7 @@ function generateTitle(task) {
 function generateDescription(task) {
   return `
     <span class="task_description">
-      ${task.description ? task.description : ""}
+      ${escapeHtml(task.description || "")}
     </span>
   `;
 }
@@ -197,7 +198,7 @@ function generateFooter(task) {
 export function generateSingleAvatar(assignee) {
   return `
     <div class="avatar" style="background:${getColorFromName(assignee.name)}">
-      ${getContactInitials(assignee.name)}
+      ${escapeHtml(getContactInitials(assignee.name))}
     </div>
   `;
 }

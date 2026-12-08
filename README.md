@@ -103,7 +103,7 @@ const db = firebase.database();
 <h3>Steps</h3>
 <ol>
   <li>Clone the repository:
-    <pre><code>git clone https://github.com/YOUR_USERNAME/join.git</code></pre>
+    <pre><code>git clone https://github.com/4ergert/join.git</code></pre>
   </li>
 
   <li>Navigate into the project folder:
@@ -138,11 +138,13 @@ Running the app via <code>file://</code> will not work.</p>
 
 <h2>n8n request form</h2>
 <p>The request form trims the email address before validation and sends it in lowercase. It requires one @, nonempty domain labels and a final suffix of at least two letters. Internal spaces are not allowed.</p>
-<p>The form sends requests to the configured n8n Cloud production webhook, including when Join runs locally. The <code>join-webhook</code> workflow receives the request, forwards it by email and confirms receipt; email processing and ticket creation depend on the separate <code>Join - Issue Collector &amp; Status Notifications</code> workflow. The webhook workflow must be published and allow the website's origin. A successful response confirms receipt, not ticket creation.</p>
-<p>The published <code>Join - Daily Quota</code> workflow exposes a read-only <code>GET /webhook/join-daily-quota</code> endpoint returning <code>{ "used": 0, "limit": 10 }</code>. It reads today's row from the issue collector's <code>daily_ticket_quota</code> table using the Europe/Berlin date, returning zero when there is no row. The count is incremented when an incoming email is processed, before AI classification, so it can include requests that do not produce a ticket. Form submissions appear only after their forwarded emails are processed.</p>
+<p>The form sends requests to the configured n8n Cloud production webhook, including when Join runs locally. The <code>join-webhook</code> workflow forwards the structured fields directly to <code>Join - Issue Collector &amp; Status Notifications</code>, without sending them through email. The collector validates the fields and stores the request in its internal <code>join_form_requests</code> data table before confirming receipt. A successful response confirms storage, not ticket creation. The address is not verified.</p>
+<p>The table stores the name, email, subject and message. Its <code>status</code> is <code>pending</code> until processing finishes, <code>completed</code> after a ticket is created, or <code>manual</code> when the limit is reached or a handled processing error occurs. Review both <code>pending</code> and <code>manual</code> rows; an unexpected failure can leave a row pending. The <code>executionId</code> identifies the corresponding n8n execution and the possible Firebase task ID (<code>n8n-&lt;executionId&gt;</code>), which should be checked before manually creating a replacement. Rows remain until manually deleted. Direct emails continue through IMAP and do not enter this table.</p>
+<p><code>n8n/join_webhook.json</code> and <code>n8n/issue_collector_main.json</code> are sanitized workflow exports without credentials; importing them does not update the cloud workflows. On another instance, configure the webhook URLs and origin, select both data tables and the required credentials, and replace the placeholder mailbox address. The published webhook must allow the website's origin.</p>
+<p>The published <code>Join - Daily Quota</code> workflow exposes a read-only <code>GET /webhook/join-daily-quota</code> endpoint returning <code>{ "used": 0, "limit": 10 }</code>. It reads today's row from the issue collector's <code>daily_ticket_quota</code> table using the Europe/Berlin date, returning zero when there is no row. The count is incremented during request processing, before AI classification, so it can include requests that do not produce a ticket. A form submission appears in the count only once its processing reaches the quota update.</p>
 <p><code>n8n/daily_quota.json</code> is a local copy of that workflow. On another n8n instance, select the issue collector's quota table after importing it; do not publish a second workflow with the same webhook path on the existing instance.</p>
 <p>Both stakeholder pages fetch the count on opening, every five minutes while visible, and when returning to the tab. At the limit the visitor is redirected to the manual-review page; when the quota resets, that page redirects back. Requests can still be submitted when the limit is reached or the counter is unavailable. Each lookup runs an n8n workflow execution and counts against the instance's execution allowance. The public endpoint returns only the count and limit and must allow the website's origin via CORS.</p>
-<p>Run the focused counter tests with <code>node --test tests/stakeholder.test.cjs</code>.</p>
+<p>Run the focused tests with <code>node --test tests/stakeholder.test.cjs tests/form-intake.test.cjs</code>.</p>
 <p>For an isolated local test, temporarily change the webhook URL in <code>js/pages/request.js</code> to <code>http://localhost:5678/webhook-test/stakeholder-request</code> and restore the cloud URL afterwards:</p>
 <ol>
   <li>Open your local n8n editor at <code>http://localhost:5678</code>. In a new workflow, choose <strong>Import from File</strong> and select <code>n8n/stakeholder_request_test.json</code>. It needs no credentials and does not need to be published.</li>
@@ -158,14 +160,15 @@ Running the app via <code>file://</code> will not work.</p>
 </ol>
 
 <h2>n8n Issue Collector</h2>
-<p>The cloud workflow <code>Join - Issue Collector &amp; Status Notifications</code> contains the email-to-task flow and a separate status-notification flow. <code>n8n/issue_collector_main.json</code> is a local export of the issue collector; changes to this file do not automatically update the cloud workflow.</p>
+<p>The cloud workflow <code>Join - Issue Collector &amp; Status Notifications</code> contains the form-to-task and email-to-task flows and a separate status-notification flow. <code>n8n/issue_collector_main.json</code> is a sanitized local export; changes to it do not automatically update the cloud workflow.</p>
 <ol>
   <li>New emails in the <code>INBOX</code> folder are received through IMAP.</li>
   <li>An AI model (Google Gemini) identifies one main task and generates up to five actionable subtasks from each request; the subtasks appear in the task card's detail overlay.</li>
   <li>The entry is written to Firebase and shows up in the triage column of the board.</li>
-  <li>Processed emails are moved to the folder <code>erledigt</code>. Emails without a task, or any email that causes an error, are moved to <code>zu bearbeiten</code>.</li>
+  <li>Form requests remain in the n8n data table for review and manual deletion. Direct emails remain in the mailbox.</li>
 </ol>
-<p>The board currently sends status notifications only from a local host to a local n8n webhook; it does not call the cloud status webhook.</p>
+<p>After a successful task move to another column, the board sends a status notification for tasks with a creator email. Localhost uses <code>http://localhost:5678/webhook/join-status</code>; other hosts use the cloud collector's <code>POST /webhook/join-status</code>. Notification errors are logged without blocking the move. The cloud webhook acknowledges receipt before the email is sent, so email delivery failures must be checked in n8n executions. The webhook is unauthenticated and accepts the recipient from the request; CORS is not an access control and it must be secured before relying on it in an untrusted production environment.</p>
+<p>Run the notification tests with <code>node --test tests/status-notification.test.cjs</code>.</p>
 
 <h2>🤝 Contributing</h2>
 <p>Pull requests, bug reports, and feature suggestions are welcome.  

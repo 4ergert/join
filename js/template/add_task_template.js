@@ -2,6 +2,7 @@ import {
   getContactColor,
   getContactInitials
 } from "../addtask/contactUtils.js";
+import { escapeHtml } from "../shared/html.js";
 
 
 /**
@@ -14,7 +15,7 @@ import {
 export function createSubtaskItem(st, index) {
   return `
     <section class="subtask_item">
-      <span class="subtask_item_text">${st.title}</span>
+      <span class="subtask_item_text">${escapeHtml(st.title)}</span>
       <div class="subtask_item_actions">
         ${createSubtaskActionButton("edit-subtask", index, "Edit subtask", "../assets/icon/subtask_edit.svg")}
         ${createSubtaskActionButton("remove-subtask", index, "Delete subtask", "../assets/icon/subtask_del.svg")}
@@ -34,7 +35,7 @@ export function createEditableSubtaskItem(st, index) {
   return `
     <section class="subtask_item editing">
       <div class="subtask_edit_input_wrapper">
-        <input type="text" class="subtask_edit_input" data-edit-subtask-input="${index}" value="${escapeHtmlAttribute(st.title)}" aria-label="Edit subtask">
+        <input type="text" class="subtask_edit_input" data-edit-subtask-input="${index}" value="${escapeHtml(st.title)}" aria-label="Edit subtask">
         <div class="subtask_item_actions">
           ${createSubtaskActionButton("cancel-subtask-edit", index, "Cancel subtask edit", "../assets/icon/subtask_del.svg")}
           ${createSubtaskActionButton("save-subtask-edit", index, "Save subtask edit", "../assets/icon/subtask_check.svg")}
@@ -62,20 +63,6 @@ function createSubtaskActionButton(action, index, label, iconPath) {
 }
 
 /**
- * Escapes a string for safe use inside an HTML attribute.
- * 
- * @param {string} value - Raw text value.
- * @returns {string} Escaped attribute-safe value.
- */
-function escapeHtmlAttribute(value) {
-  return String(value || "")
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-/**
  * Returns the markup for an assignee option row.
  * 
  * @param {Object} contact - Contact rendered in the assignee dropdown.
@@ -83,7 +70,7 @@ function escapeHtmlAttribute(value) {
  */
 export function createAssigneeOption(contact) {
   return `
-    <label class="assignee_option" for="assignee_${contact.id}">
+    <label class="assignee_option" for="assignee_${escapeHtml(contact.id)}">
       ${createAssigneeOptionText(contact)}
       ${createAssigneeOptionCheckbox(contact.id)}
     </label>
@@ -95,9 +82,9 @@ function createAssigneeOptionText(contact) {
   return `
     <div class="assignee_option_text">
       <div class="avatar assignee_option_avatar" style="background:${getAssigneeColor(contact.name)}">
-        ${getAssigneeInitials(contact.name)}
+        ${escapeHtml(getAssigneeInitials(contact.name))}
       </div>
-      <div class="assignee_option_name">${contact.name}</div>
+      <div class="assignee_option_name">${escapeHtml(contact.name)}</div>
     </div>
   `;
 }
@@ -106,7 +93,7 @@ function createAssigneeOptionText(contact) {
 function createAssigneeOptionCheckbox(contactId) {
   return `
     <span class="assignee_option_checkbox">
-      <input type="checkbox" id="assignee_${contactId}" value="${contactId}" data-assignee-id="${contactId}">
+      <input type="checkbox" id="assignee_${escapeHtml(contactId)}" value="${escapeHtml(contactId)}" data-assignee-id="${escapeHtml(contactId)}">
       <img class="assignee_option_checkbox_icon assignee_option_checkbox_icon_unchecked" src="../assets/icon/assignee_unchecked.svg" alt="">
       <img class="assignee_option_checkbox_icon assignee_option_checkbox_icon_checked" src="../assets/icon/assignee_checked.svg" alt="">
     </span>
@@ -374,10 +361,10 @@ export function createSelectedAssigneeAvatar(
   return `
     <div
       class="avatar selected_assignee_avatar"
-      title="${contact.name}"
+      title="${escapeHtml(contact.name)}"
       style="background:${getContactColor(contact.name)}">
 
-      ${getContactInitials(contact.name)}
+      ${escapeHtml(getContactInitials(contact.name))}
 
     </div>
   `;

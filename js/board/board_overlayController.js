@@ -82,9 +82,18 @@ function generateSubtasksContent(task) {
   return task.subtasks.map((subtask, index) => generateSubtask(task, subtask, index)).join("");
 }
 
-window.toggleSubtask = async function (taskId, index) {
-  await toggleSubtask(taskId, index);
-  refreshBoard();
+window.toggleSubtask = async function (taskId, index, checkbox) {
+  const checkboxes = checkbox.closest(".task_subtasks").querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach((element) => { element.disabled = true; });
+  try {
+    await toggleSubtask(taskId, index);
+    refreshBoard();
+  } catch (error) {
+    checkbox.checked = Boolean(findTask(taskId)?.subtasks?.[index]?.done);
+    console.error("Failed to update subtask", error);
+  } finally {
+    checkboxes.forEach((element) => { element.disabled = false; });
+  }
 };
 
 /**

@@ -66,13 +66,8 @@ export async function putEditData(path = "", contactsIndex) {
     let editContact = editCurrentContactData(contactsIndex); // Daten aus dem Dialog holen
     let currentId = editContact.id
     const normalizedPath = normalizePath(path + (currentId - 1));
-    await fetch(buildUrl(normalizedPath), {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(editContact)
-    });
-    writeCachedData(normalizedPath, editContact);
-    mergeCachedParent(normalizedPath, editContact);
+    await putJson(normalizedPath, editContact);
+    syncCachedWrite(normalizedPath, editContact);
     contactsList[contactsIndex] = editContact; // in Liste speichern
     return currentId;
 }
@@ -91,6 +86,7 @@ export async function deleteData(path = "") {
     let response = await fetch(buildUrl(normalizedPath), {
         method: "DELETE",
     });
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
     removeCachedData(normalizedPath);
     removeFromCachedParent(normalizedPath);
     return await response.json();
@@ -108,11 +104,12 @@ export async function deleteData(path = "") {
  */
 export async function putUserData(path = "", data = {}) {
     const normalizedPath = normalizePath(path);
-    await fetch(buildUrl(normalizedPath), {
+    const response = await fetch(buildUrl(normalizedPath), {
         method: "PATCH", //PUT BEDEUTET „Ersetze ALLES an diesem Pfad komplett“
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
     });
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
     const cachedEntry = readCachedData(normalizedPath);
     const nextData = isPlainObject(cachedEntry) && isPlainObject(data)
         ? { ...cachedEntry, ...data }
@@ -145,11 +142,12 @@ function readCachedFallback(normalizedPath, error) {
 
 /** Writes a full JSON document to Firebase. */
 async function putJson(normalizedPath, data) {
-    await fetch(buildUrl(normalizedPath), {
+    const response = await fetch(buildUrl(normalizedPath), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
     });
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
 }
 
 /** Synchronizes a successful write into the relevant cache entries. */

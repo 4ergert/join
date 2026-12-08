@@ -1,4 +1,5 @@
 import { getContactInitials } from "../addtask/addTaskForm.js";
+import { escapeHtml, inlineStringArgument } from "../shared/html.js";
 
 /**
  * Returns the complete overlay markup for a board task.
@@ -93,7 +94,7 @@ function getBoardMoveTargets() {
  */
 function generateMoveActionButton(taskId, option) {
   return `
-    <button class="overlay_move_button" onclick="moveTaskFromOverlay('${taskId}', '${option.path}')">
+    <button class="overlay_move_button" onclick="moveTaskFromOverlay(${inlineStringArgument(taskId)}, '${option.path}')">
       ${option.label}
     </button>
   `;
@@ -103,7 +104,7 @@ function generateOverlayActions(task) {
   return `
     <div class="overlay_actions">
       <div>
-        <button onclick="deleteTask('${task.id}')">
+        <button onclick="deleteTask(${inlineStringArgument(task.id)})">
           <img
             class="del_icon_task_overlay"
             src="../assets/img/del_img.svg"
@@ -113,7 +114,7 @@ function generateOverlayActions(task) {
       </div>
       <hr>
       <div>
-        <button onclick="editTask('${task.id}')">
+        <button onclick="editTask(${inlineStringArgument(task.id)})">
           <img
             class="edit_icon_task_overlay"
             src="../assets/img/edit_img.svg"
@@ -129,7 +130,7 @@ function generateOverlayHeader(task) {
   return `
     <div class="overlay_header">
       <div class="overlay_header_tags">
-        <span class="task_category">${task.type || "User Story"}</span>
+        <span class="task_category">${escapeHtml(task.type || "User Story")}</span>
         ${task.aiGenerated ? generateAiBadge() : ""}
       </div>
       <button class="close_button" onclick="closeOverlay()">✕</button>
@@ -145,7 +146,7 @@ function generateAiBadge() {
 
 function generateTaskCreator(task) {
   const creatorName = escapeHtml(task.creatorName || "");
-  const creatorEmail = escapeHtml(task.creatorEmail || "");
+  const creatorEmail = task.creatorEmail || "";
   if (!creatorName && !creatorEmail) return "";
 
   const isMember = task.creatorType === "member";
@@ -155,7 +156,7 @@ function generateTaskCreator(task) {
     <div class="task_creator">
       <span class="task_creator_label">Creator:</span>
       <img class="task_creator_badge" src="../assets/icon/${badge}" alt="${isMember ? "Member" : "Extern"}">
-      <span class="task_creator_name">${creatorName || creatorEmail}</span>
+      <span class="task_creator_name">${creatorName || escapeHtml(creatorEmail)}</span>
       ${isMember ? generateCreatorProfileLink() : creatorEmail ? generateCreatorMailLink(creatorEmail) : ""}
     </div>
   `;
@@ -175,7 +176,7 @@ function generateCreatorProfileLink() {
 
 function generateCreatorMailLink(creatorEmail) {
   return `
-    <a class="task_creator_mail" href="mailto:${creatorEmail}">
+    <a class="task_creator_mail" href="mailto:${encodeURIComponent(creatorEmail)}">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="2"/>
         <path d="M3 7l9 6 9-6"/>
@@ -185,37 +186,28 @@ function generateCreatorMailLink(creatorEmail) {
   `;
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
 function generateOverlayTitle(task) {
-  return `<h2>${task.title}</h2>`;
+  return `<h2>${escapeHtml(task.title)}</h2>`;
 }
 
 function generateOverlayDescription(task) {
   return `
     <div class="task_description_card">
-      ${task.description || ""}
+      ${escapeHtml(task.description || "")}
     </div>
   `;
 }
 
 function generateOverlayDueDate(task) {
   return `
-    <p>Due date: ${formatDate(task.dueDate)}</p>
+    <p>Due date: ${escapeHtml(formatDate(task.dueDate))}</p>
   `;
 }
 
 function generateOverlayPriority(task) {
   return `
     <div class="task_priority_overlay">
-      <span>Priority: ${task.priority}</span>
+      <span>Priority: ${escapeHtml(task.priority)}</span>
       <img src="${task.priorityIcon}" alt="priority icon">
     </div>
   `;
@@ -234,9 +226,9 @@ export function generateAssignee(a) {
   return `
     <div class="assignee_row">
       <div class="avatar" style="background:${getColorFromName(a.name)}">
-        ${getContactInitials(a.name)}
+        ${escapeHtml(getContactInitials(a.name))}
       </div>
-      <span class="assignee_row_name">${a.name}</span>
+      <span class="assignee_row_name">${escapeHtml(a.name)}</span>
     </div>
   `;
 }
@@ -264,7 +256,7 @@ export function generateSubtask(task, st, i) {
           src="../assets/icon/subtask_checked.svg"
           alt="">
       </span>
-      <span class="subtask_text">${st.title}</span>
+      <span class="subtask_text">${escapeHtml(st.title)}</span>
     </label>
   `;
 }
@@ -273,7 +265,7 @@ function buildSubtaskCheckbox(taskId, isDone, index) {
   return `
     <input type="checkbox"
            ${isDone ? "checked" : ""}
-           onchange="toggleSubtask('${taskId}', ${index})">
+           onchange="toggleSubtask(${inlineStringArgument(taskId)}, ${index}, this)">
   `;
 }
 
@@ -303,9 +295,9 @@ export function getAssigneeTemplate(a, isYou) {
   return `
     <div class="assignee_row">
       <div class="avatar" style="background:${getColorFromName(a.name)}">
-        ${getContactInitials(a.name)}
+        ${escapeHtml(getContactInitials(a.name))}
       </div>
-      <span>${a.name} ${isYou ? "(you)" : ""}</span>
+      <span>${escapeHtml(a.name)} ${isYou ? "(you)" : ""}</span>
     </div>
   `;
 }
