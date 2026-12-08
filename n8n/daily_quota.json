@@ -46,7 +46,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const rows = $input.all();\nif (rows.length !== 1) throw new Error('Expected at most one quota row for today');\nconst row = rows[0].json;\nconst empty = Object.keys(row).length === 0;\nif (!empty && (!Number.isInteger(row.used) || row.used < 0)) {\n  throw new Error('Invalid quota count');\n}\nreturn [{ json: { used: empty ? 0 : row.used, limit: 10 } }];"
+        "jsCode": "/**\n * Builds the public quota response from the data-table lookup.\n * An empty item represents a missing row; multiple or invalid rows are rejected.\n * @returns {Array<Object>} One item containing only used and limit.\n * @throws {Error} If the lookup is ambiguous or its count is invalid.\n */\nconst rows = $input.all();\nif (rows.length !== 1) throw new Error('Expected at most one quota row for today');\nconst row = rows[0].json;\nconst empty = Object.keys(row).length === 0;\nif (!empty && (!Number.isInteger(row.used) || row.used < 0)) {\n  throw new Error('Invalid quota count');\n}\nreturn [{ json: { used: empty ? 0 : row.used, limit: 10 } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,

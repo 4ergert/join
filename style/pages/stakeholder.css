@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: space-between;
   color: #0076a4;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .stakeholder_toolbar a {
@@ -113,7 +113,7 @@
   background: #2a3647;
   color: white;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .request_button {
@@ -212,7 +212,7 @@
   }
 
   .stakeholder_page:not(.stakeholder_limit_reached) .stakeholder_content p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.2;
     text-align: justify;
   }

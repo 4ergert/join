@@ -4,6 +4,12 @@ const status = document.getElementById("quota_status");
 const limitPage = document.body.classList.contains("stakeholder_limit_reached");
 let refreshing = false;
 
+/**
+ * Refreshes the displayed quota and redirects when the limit state changes.
+ * A failed lookup is reported without changing the current page.
+ *
+ * @returns {Promise<void>}
+ */
 async function refreshQuota() {
   if (refreshing) return;
   refreshing = true;
